@@ -1,0 +1,29 @@
+{
+  "task": "review the page",
+  "elements": [
+    { "id": "f1", "source": "dom", "text": "Dr. Ananya Krishnan", "tag": "span", "gtSensitivity": "never", "gtType": "PERSON" },
+    { "id": "f2", "source": "dom", "text": "Flight Director", "tag": "span", "gtSensitivity": "allow" },
+    { "id": "f3", "source": "dom", "text": "GSLV-F14/NVS-02", "tag": "div", "gtSensitivity": "never", "gtType": "MISSION_ID" },
+    { "id": "f4", "source": "dom", "text": "13.7199 N, 80.2304 E", "tag": "div", "gtSensitivity": "never", "gtType": "COORD" },
+    { "id": "f5", "source": "dom", "text": "2029-03-18 05:42 IST", "tag": "div", "gtSensitivity": "conditional", "gtType": "LAUNCH_DATE" },
+    { "id": "f6", "source": "dom", "text": "NOMINAL", "tag": "div", "gtSensitivity": "allow" },
+    { "id": "f7", "source": "dom", "text": "rahul.menon@isro.gov.in", "tag": "td", "gtSensitivity": "never", "gtType": "EMAIL" },
+    { "id": "f8", "source": "dom", "text": "+91 98450 11234", "tag": "td", "gtSensitivity": "never", "gtType": "PHONE" },
+    { "id": "f9", "source": "dom", "text": "Rahul Menon", "tag": "td", "gtSensitivity": "never", "gtType": "PERSON" },
+    { "id": "f10", "source": "dom", "text": "GNC Engineer", "tag": "td", "gtSensitivity": "allow" },
+    { "id": "f11", "source": "dom", "text": "ANOM-4471", "tag": "div", "gtSensitivity": "conditional", "gtType": "TICKET_ID" },
+    { "id": "f12", "source": "dom", "text": "Escalate", "tag": "button", "gtSensitivity": "allow" },
+    { "id": "f13", "source": "dom", "text": "Acknowledge", "tag": "button", "gtSensitivity": "allow" },
+    { "id": "f14", "source": "dom", "text": "GS-9f3a-KEY-77c1", "tag": "input", "inputType": "password", "gtSensitivity": "never", "gtType": "SECRET" },
+    { "id": "f15", "source": "dom", "text": "482913", "tag": "input", "inputType": "text", "autocomplete": "one-time-code", "gtSensitivity": "never", "gtType": "OTP" },
+    { "id": "f16", "source": "dom", "text": "ananya.k@isro.gov.in", "tag": "input", "inputType": "email", "autocomplete": "email", "gtSensitivity": "never", "gtType": "EMAIL" },
+    { "id": "f17", "source": "dom", "text": "Attitude Control", "tag": "select", "gtSensitivity": "allow" },
+    { "id": "f18", "source": "dom", "text": "Describe the anomaly...", "tag": "textarea", "gtSensitivity": "allow" },
+    { "id": "f19", "source": "ocr", "text": "Meghna Pillai", "tag": "img", "isOpaque": true, "gtSensitivity": "never", "gtType": "PERSON" },
+    { "id": "f20", "source": "ocr", "text": "meghna.pillai@isro.gov.in", "tag": "img", "isOpaque": true, "gtSensitivity": "never", "gtType": "EMAIL" },
+    { "id": "f21", "source": "ocr", "text": "+91 97310 44821", "tag": "img", "isOpaque": true, "gtSensitivity": "never", "gtType": "PHONE" },
+    { "id": "f22", "source": "dom", "text": "Submit Report", "tag": "button", "gtSensitivity": "allow" },
+    { "id": "f23", "source": "dom", "text": "CONFIDENTIAL // RESTRICTED", "tag": "div", "gtSensitivity": "allow" },
+    { "id": "f24", "source": "dom", "text": "Next window", "tag": "div", "gtSensitivity": "allow" }
+  ]
+}

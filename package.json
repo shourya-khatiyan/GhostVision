@@ -1,0 +1,22 @@
+{
+  "name": "ghostvision",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GhostVision - a local privacy firewall for AI browser agents (SIH26171)",
+  "workspaces": [
+    "extension",
+    "sandbox"
+  ],
+  "scripts": {
+    "dev:sandbox": "npm --workspace sandbox run dev",
+    "build:sandbox": "npm --workspace sandbox run build",
+    "dev:extension": "npm --workspace extension run dev",
+    "build:extension": "npm --workspace extension run build",
+    "build": "npm run build:extension && npm run build:sandbox",
+    "eval": "tsx eval/harness.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  },
+  "license": "MIT"
+}

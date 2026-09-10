@@ -1,0 +1,18 @@
+{
+  "task": "review the page",
+  "totalElements": 24,
+  "sensitiveElements": 14,
+  "piiDetection": {
+    "precision": 1,
+    "recall": 1,
+    "f1": 1
+  },
+  "redaction": {
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "redactedTotal": 14
+  },
+  "sensitiveLeaked": 0,
+  "leaks": []
+}

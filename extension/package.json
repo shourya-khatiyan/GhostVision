@@ -1,0 +1,21 @@
+{
+  "name": "ghostvision-extension",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GhostVision Chrome MV3 extension - local privacy firewall for AI browser agents",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.20.1",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,36 @@
+# deps
+node_modules/
+**/node_modules/
+
+# builds
+dist/
+build/
+extension/dist/
+sandbox/dist/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+server/.venv/
+
+# env / secrets
+.env
+*.local
+
+# models (large binaries downloaded/converted locally)
+models/*.onnx
+models/*.bin
+models/*.xml
+extension/public/models/*.onnx
+
+# eval data (large)
+eval/data/*.zip
+eval/data/webpii/
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+agent-tools/

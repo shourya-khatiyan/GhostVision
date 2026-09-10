@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GhostVision</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hd">
+      <span class="logo">GV</span>
+      <div>
+        <div class="t">GhostVision</div>
+        <div class="s">Local privacy firewall</div>
+      </div>
+    </header>
+
+    <section class="run">
+      <label class="lbl" for="task">Task</label>
+      <textarea id="task" rows="2" placeholder="e.g. escalate the current anomaly"></textarea>
+      <div class="presets">
+        <button class="chip" data-task="Escalate the current anomaly">Escalate anomaly</button>
+        <button class="chip" data-task="Acknowledge the anomaly">Acknowledge</button>
+        <button class="chip" data-task="Submit the anomaly report">Submit report</button>
+      </div>
+      <button id="run" class="go">Run on this page</button>
+    </section>
+
+    <section id="status" class="status" hidden></section>
+
+    <section id="result" class="result" hidden>
+      <div class="leak" id="leak">
+        <span class="leakn" id="leakn">0</span>
+        <span class="leakl">sensitive values transmitted</span>
+      </div>
+
+      <div class="cards">
+        <div class="mc"><div class="mv" id="m-pii">0</div><div class="ml">PII found</div></div>
+        <div class="mc"><div class="mv" id="m-red">0</div><div class="ml">redacted</div></div>
+        <div class="mc"><div class="mv" id="m-allow">0</div><div class="ml">allowed</div></div>
+        <div class="mc"><div class="mv" id="m-dom">0</div><div class="ml">DOM elems</div></div>
+        <div class="mc"><div class="mv" id="m-ocr">0</div><div class="ml">OCR hits</div></div>
+        <div class="mc"><div class="mv" id="m-vis">0</div><div class="ml">vision boxes</div></div>
+      </div>
+
+      <div class="row"><span>Vision backend</span><b id="m-backend">-</b></div>
+      <div class="row"><span>End-to-end</span><b id="m-e2e">-</b></div>
+      <div id="timings" class="timings"></div>
+
+      <div class="sec">AI action</div>
+      <pre id="action" class="pre"></pre>
+
+      <div class="sec">Sanitized context sent to cloud</div>
+      <pre id="sanitized" class="pre small"></pre>
+    </section>
+
+    <footer class="ft">
+      <input id="server" class="server" placeholder="http://127.0.0.1:8000" />
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

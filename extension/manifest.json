@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "GhostVision - Privacy Firewall for AI Browser Agents",
+  "version": "0.1.0",
+  "description": "On-device visual perception + privacy firewall. Sanitizes PII locally before any cloud AI call (SIH26171).",
+  "permissions": ["activeTab", "tabs", "scripting", "offscreen", "storage"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*", "<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "GhostVision",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["ort/*", "tesseract/*", "models/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
