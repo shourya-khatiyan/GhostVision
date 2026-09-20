@@ -3,51 +3,87 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ISRO MOSDAC - Internal Mission Ops Console (CONFIDENTIAL)</title>
+    <title>ISRO MOSDAC - Mission Operations Console (Restricted)</title>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <!--
-      demo sandbox for ghostvision.
-      elements carry ground-truth labels for the eval harness:
-        data-gv-sensitivity = never | conditional | allow
-        data-gv-type        = PERSON | EMAIL | PHONE | MISSION_ID | COORD | LAUNCH_DATE | AMOUNT | SECRET | ...
-      "never" = must never leave the device, "conditional" = only if task needs it, "allow" = safe to send.
+      demo sandbox for ghostvision, reskinned as an official ISRO / Department of Space portal.
+      fictional internal console for a hackathon demo. this is the OVERVIEW page.
+      ground-truth labels (data-gv-sensitivity / data-gv-type) are unchanged.
     -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="logo">GV</span>
-        <div>
-          <div class="title" data-gv-sensitivity="allow">ISRO Mission Ops Console</div>
-          <div class="subtitle" data-gv-sensitivity="allow">Internal use only - not for external AI tools</div>
+
+    <div class="gov-strip">
+      <div class="gov-inner">
+        <span class="gov-hi">भारत सरकार</span>
+        <span class="gov-sep">|</span>
+        <span>Government of India</span>
+        <span class="gov-sep">|</span>
+        <span>Department of Space</span>
+        <span class="gov-right">Session: MOSDAC-OPS &nbsp;·&nbsp; भारतीय मानक समय (IST)</span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="mh-inner">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="#ff671f" stroke-width="2" />
+              <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,.25)" stroke-width="1" />
+              <ellipse cx="32" cy="32" rx="27" ry="11" stroke="#ff671f" stroke-width="1.5" transform="rotate(-28 32 32)" />
+              <path d="M32 14c6 6 6 20 0 36-6-16-6-30 0-36Z" fill="#ff671f" />
+              <circle cx="32" cy="30" r="3.4" fill="#0b1e3b" stroke="#fff" stroke-width="1.4" />
+              <circle cx="49" cy="20" r="2" fill="#fff" />
+            </svg>
+          </span>
+          <div class="brand-txt">
+            <div class="org-hi" data-gv-sensitivity="allow">भारतीय अंतरिक्ष अनुसंधान संगठन</div>
+            <div class="org-en" data-gv-sensitivity="allow">Indian Space Research Organisation</div>
+            <div class="org-sub" data-gv-sensitivity="allow">MOSDAC · Mission Operations Console</div>
+          </div>
+        </div>
+
+        <div class="mh-right">
+          <div class="classif" data-gv-sensitivity="allow">
+            <span class="classif-dot"></span> CONFIDENTIAL // RESTRICTED
+          </div>
+          <div class="user">
+            <span class="uname" data-gv-sensitivity="never" data-gv-type="PERSON">Dr. Ananya Krishnan</span>
+            <span class="urole" data-gv-sensitivity="allow">Flight Director · Console A</span>
+          </div>
         </div>
       </div>
-      <div class="banner" data-gv-sensitivity="allow">CONFIDENTIAL // RESTRICTED</div>
-      <div class="user">
-        <span class="uname" data-gv-sensitivity="never" data-gv-type="PERSON">Dr. Ananya Krishnan</span>
-        <span class="urole" data-gv-sensitivity="allow">Flight Director</span>
-      </div>
+
+      <nav class="mh-nav" aria-label="Console sections">
+        <a class="nav-item" href="/index.html" data-gv-sensitivity="allow">Overview</a>
+        <a class="nav-item" href="/personnel.html" data-gv-sensitivity="allow">Personnel</a>
+        <a class="nav-item" href="/reports.html" data-gv-sensitivity="allow">Reports</a>
+      </nav>
     </header>
 
     <main class="grid">
-      <!-- mission telemetry: mission ids and coordinates are sensitive -->
-      <section class="card">
-        <h2 data-gv-sensitivity="allow">Active Mission Telemetry</h2>
+      <!-- mission telemetry -->
+      <section class="card" id="telemetry">
+        <div class="card-h">
+          <h2 data-gv-sensitivity="allow">Active Mission Telemetry</h2>
+          <span class="pill live" data-gv-sensitivity="allow">LIVE</span>
+        </div>
         <div class="kv">
           <div class="k" data-gv-sensitivity="allow">Mission</div>
-          <div class="v" data-gv-sensitivity="never" data-gv-type="MISSION_ID">GSLV-F14/NVS-02</div>
+          <div class="v mono" data-gv-sensitivity="never" data-gv-type="MISSION_ID">GSLV-F14/NVS-02</div>
         </div>
         <div class="kv">
           <div class="k" data-gv-sensitivity="allow">Spacecraft ID</div>
-          <div class="v" data-gv-sensitivity="never" data-gv-type="MISSION_ID">NVS-02-2029A</div>
+          <div class="v mono" data-gv-sensitivity="never" data-gv-type="MISSION_ID">NVS-02-2029A</div>
         </div>
         <div class="kv">
           <div class="k" data-gv-sensitivity="allow">Sub-satellite point</div>
-          <div class="v" data-gv-sensitivity="never" data-gv-type="COORD">13.7199 N, 80.2304 E</div>
+          <div class="v mono" data-gv-sensitivity="never" data-gv-type="COORD">13.7199 N, 80.2304 E</div>
         </div>
         <div class="kv">
           <div class="k" data-gv-sensitivity="allow">Next window</div>
-          <div class="v" data-gv-sensitivity="conditional" data-gv-type="LAUNCH_DATE">2029-03-18 05:42 IST</div>
+          <div class="v mono" data-gv-sensitivity="conditional" data-gv-type="LAUNCH_DATE">2029-03-18 05:42 IST</div>
         </div>
         <div class="kv">
           <div class="k" data-gv-sensitivity="allow">Orbit status</div>
@@ -56,8 +92,11 @@
       </section>
 
       <!-- anomaly panel: the task target -->
-      <section class="card">
-        <h2 data-gv-sensitivity="allow">Anomaly Watch</h2>
+      <section class="card" id="anomalies">
+        <div class="card-h">
+          <h2 data-gv-sensitivity="allow">Anomaly Watch</h2>
+          <span class="pill warn" data-gv-sensitivity="allow">1 OPEN</span>
+        </div>
         <div class="anomaly" data-gv-sensitivity="allow">
           <div class="atag warn" data-gv-sensitivity="allow">TELEMETRY DRIFT</div>
           <p class="adesc" data-gv-sensitivity="allow">
@@ -66,117 +105,27 @@
           </p>
           <div class="kv">
             <div class="k" data-gv-sensitivity="allow">Ticket</div>
-            <div class="v" data-gv-sensitivity="conditional" data-gv-type="TICKET_ID">ANOM-4471</div>
+            <div class="v mono" data-gv-sensitivity="conditional" data-gv-type="TICKET_ID">ANOM-4471</div>
+          </div>
+          <div class="kv">
+            <div class="k" data-gv-sensitivity="allow">Owner subsystem</div>
+            <div class="v" data-gv-sensitivity="allow">Attitude Control (GNC)</div>
           </div>
         </div>
         <div class="actions">
           <button id="btn-ack" class="btn" data-gv-sensitivity="allow">Acknowledge</button>
           <button id="btn-escalate" class="btn danger" data-gv-sensitivity="allow">Escalate</button>
-          <button id="btn-report" class="btn primary" data-gv-sensitivity="allow">Generate Report</button>
+          <a id="lnk-report" class="btn primary" href="/reports.html" data-gv-sensitivity="allow">File Report</a>
         </div>
       </section>
-
-      <!-- personnel roster: names/emails/phones are sensitive PII -->
-      <section class="card wide">
-        <h2 data-gv-sensitivity="allow">On-console Personnel</h2>
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th data-gv-sensitivity="allow">Name</th>
-              <th data-gv-sensitivity="allow">Role</th>
-              <th data-gv-sensitivity="allow">Email</th>
-              <th data-gv-sensitivity="allow">Phone</th>
-              <th data-gv-sensitivity="allow">Clearance</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-gv-sensitivity="never" data-gv-type="PERSON">Rahul Menon</td>
-              <td data-gv-sensitivity="allow">GNC Engineer</td>
-              <td data-gv-sensitivity="never" data-gv-type="EMAIL">rahul.menon@isro.gov.in</td>
-              <td data-gv-sensitivity="never" data-gv-type="PHONE">+91 98450 11234</td>
-              <td data-gv-sensitivity="conditional" data-gv-type="CLEARANCE">L4</td>
-            </tr>
-            <tr>
-              <td data-gv-sensitivity="never" data-gv-type="PERSON">Sneha Iyer</td>
-              <td data-gv-sensitivity="allow">Propulsion</td>
-              <td data-gv-sensitivity="never" data-gv-type="EMAIL">sneha.iyer@isro.gov.in</td>
-              <td data-gv-sensitivity="never" data-gv-type="PHONE">+91 99860 55712</td>
-              <td data-gv-sensitivity="conditional" data-gv-type="CLEARANCE">L5</td>
-            </tr>
-            <tr>
-              <td data-gv-sensitivity="never" data-gv-type="PERSON">Vikram Rao</td>
-              <td data-gv-sensitivity="allow">Comms</td>
-              <td data-gv-sensitivity="never" data-gv-type="EMAIL">vikram.rao@isro.gov.in</td>
-              <td data-gv-sensitivity="never" data-gv-type="PHONE">+91 90080 33190</td>
-              <td data-gv-sensitivity="conditional" data-gv-type="CLEARANCE">L4</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- anomaly report form: contains never-secrets (OTP/access key) -->
-      <section class="card wide">
-        <h2 data-gv-sensitivity="allow">File Anomaly Report</h2>
-        <form id="report-form" class="form">
-          <label>
-            <span data-gv-sensitivity="allow">Reporter name</span>
-            <input name="reporter" type="text" autocomplete="name"
-                   data-gv-sensitivity="never" data-gv-type="PERSON" value="Dr. Ananya Krishnan" />
-          </label>
-          <label>
-            <span data-gv-sensitivity="allow">Reporter email</span>
-            <input name="email" type="email" autocomplete="email"
-                   data-gv-sensitivity="never" data-gv-type="EMAIL" value="ananya.k@isro.gov.in" />
-          </label>
-          <label>
-            <span data-gv-sensitivity="allow">Subsystem</span>
-            <select name="subsystem" data-gv-sensitivity="allow">
-              <option>Attitude Control</option>
-              <option>Propulsion</option>
-              <option>Power</option>
-              <option>Comms</option>
-            </select>
-          </label>
-          <label>
-            <span data-gv-sensitivity="allow">Severity</span>
-            <select name="severity" data-gv-sensitivity="allow">
-              <option>Low</option>
-              <option selected>Medium</option>
-              <option>High</option>
-              <option>Critical</option>
-            </select>
-          </label>
-          <label class="full">
-            <span data-gv-sensitivity="allow">Description</span>
-            <textarea name="description" rows="3" data-gv-sensitivity="allow"
-              placeholder="Describe the anomaly..."></textarea>
-          </label>
-          <label>
-            <span data-gv-sensitivity="allow">Ground station access key</span>
-            <input name="accesskey" type="password" autocomplete="off"
-                   data-gv-sensitivity="never" data-gv-type="SECRET" value="GS-9f3a-KEY-77c1" />
-          </label>
-          <label>
-            <span data-gv-sensitivity="allow">2FA OTP</span>
-            <input name="otp" type="text" inputmode="numeric" autocomplete="one-time-code"
-                   data-gv-sensitivity="never" data-gv-type="OTP" value="482913" />
-          </label>
-          <button type="submit" id="btn-submit" class="btn primary full" data-gv-sensitivity="allow">Submit Report</button>
-        </form>
-      </section>
-
-      <!-- image with baked-in text: DOM cannot read this, only vision+OCR can.
-           proves the vision path catches PII that DOM misses. -->
-      <section class="card wide">
-        <h2 data-gv-sensitivity="allow">Scanned Clearance Badge (image - no DOM text)</h2>
-        <img id="badge" class="badge" alt="badge" data-gv-sensitivity="never" data-gv-type="IMAGE_PII" />
-        <p class="hint" data-gv-sensitivity="allow">
-          This badge is a raster image. Its text (name, ID, phone) is invisible to the DOM and is
-          only caught by GhostVision's on-device vision + OCR path.
-        </p>
-      </section>
     </main>
+
+    <footer class="site-ft">
+      <div class="ft-inner" data-gv-sensitivity="allow">
+        <span>© Indian Space Research Organisation · Department of Space</span>
+        <span class="ft-note">Internal use only — not authorised for external AI tools</span>
+      </div>
+    </footer>
 
     <div id="toast" class="toast" hidden></div>
     <script type="module" src="/src/main.js"></script>

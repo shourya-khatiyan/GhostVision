@@ -56,7 +56,7 @@ export interface VisionBox {
   rect: Rect;
 }
 
-/** the sanitized payload actually sent to the server. carries no real PII. */
+/** the payload sent to the server. carries no real PII when mode is "on". */
 export interface SanitizedContext {
   task: string;
   url: string;
@@ -70,6 +70,16 @@ export interface SanitizedContext {
     role?: string; // button, link, input, text...
   }>;
   redactedScreenshot?: string; // optional dataURL with boxes blacked out
+  mode?: "on" | "off"; // "off" = firewall bypassed for the demo (real values)
+  history?: StepHistory[]; // what the agent did on earlier steps
+  step?: number; // 1-based step index in the current task
+}
+
+/** one past step, sent to the server so it knows what it already did */
+export interface StepHistory {
+  url: string;
+  action: string; // action type, e.g. click / type / navigate
+  reason?: string;
 }
 
 /** action returned by the server for the local executor to run */
@@ -85,6 +95,7 @@ export interface RunMetrics {
   domCount: number;
   visionCount: number;
   ocrCount: number;
+  opaqueCount: number;
   piiDetected: number;
   redactedCount: number;
   allowedCount: number;
@@ -92,18 +103,51 @@ export interface RunMetrics {
   timings: Record<string, number>; // stage -> ms
   endToEndMs: number;
   visionBackend: string; // webgpu | wasm | none
+  visionError?: string; // why vision is none, if so
+  ocrError?: string;
+  mode?: "on" | "off"; // firewall state for this run
 }
 
 // ---- message contracts ----
 
 export type ExtMessage =
-  | { type: "RUN_TASK"; task: string; tabId?: number }
+  | { type: "PING" }
+  | { type: "PONG" }
+  // two-phase chatbot flow: perceive+redact, then send after approval
+  | { type: "PREPARE_TASK"; task: string; firewallEnabled: boolean; tabId?: number }
+  | { type: "PREPARE_RESULT"; runId: string; metrics: RunMetrics; sanitizedPreview: SanitizedContext; mode: "on" | "off" }
+  | { type: "SEND_APPROVED"; runId: string }
+  // one step of the agent loop (steps 2..N re-perceive the live page)
+  | { type: "AGENT_STEP"; task: string; firewallEnabled: boolean; history: StepHistory[]; step: number; tabId?: number }
+  // unified result for both SEND_APPROVED (step 1) and AGENT_STEP (steps 2..N)
+  | {
+      type: "STEP_RESULT";
+      action: AgentAction;
+      reply: string;
+      done: boolean;
+      summary?: string;
+      navigated: boolean;
+      url: string;
+      metrics: RunMetrics;
+      leaked: number;
+    }
   | { type: "EXTRACT_DOM" }
   | { type: "EXTRACT_DOM_RESULT"; elements: PerceivedElement[]; viewport: { width: number; height: number }; url: string; dpr: number }
   | { type: "OFFSCREEN_ANALYZE"; screenshot: string; ocrRegions: OcrRequestRegion[]; dpr: number }
-  | { type: "OFFSCREEN_RESULT"; visionBoxes: VisionBox[]; ocrTexts: Array<{ id: string; text: string }>; backend: string; timings: Record<string, number> }
+  | {
+      type: "OFFSCREEN_RESULT";
+      visionBoxes: VisionBox[];
+      ocrTexts: Array<{ id: string; text: string }>;
+      backend: string;
+      timings: Record<string, number>;
+      visionError?: string;
+      ocrError?: string;
+      opaqueRegionCount?: number;
+    }
   | { type: "EXECUTE_ACTION"; action: AgentAction; mapping: Record<string, string> }
   | { type: "EXECUTE_RESULT"; ok: boolean; detail?: string }
-  | { type: "HIGHLIGHT"; redactedIds: string[]; allowedIds: string[] }
-  | { type: "RUN_RESULT"; metrics: RunMetrics; action: AgentAction; sanitizedPreview: SanitizedContext }
+  // the metrics panel opened/closed; highlights are only visible while it's open
+  | { type: "METRICS_VIEW"; open: boolean }
+  // ask the content script to re-highlight the live page using the local engine
+  | { type: "SELF_HIGHLIGHT" }
   | { type: "RUN_ERROR"; error: string };

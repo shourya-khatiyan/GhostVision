@@ -2,8 +2,8 @@
 // WebGPU, so all heavy on-device inference (vision + OCR) lives here.
 
 import type { ExtMessage } from "./types";
-import { detect, initVision } from "./perception/vision";
-import { ocrRegions } from "./perception/ocr";
+import { detect, getVisionError, initVision } from "./perception/vision";
+import { getOcrError, ocrRegions } from "./perception/ocr";
 
 /** decode a dataURL screenshot into a canvas + ImageData */
 async function loadScreenshot(dataUrl: string): Promise<{ canvas: HTMLCanvasElement; image: ImageData }> {
@@ -42,8 +42,21 @@ chrome.runtime.onMessage.addListener((msg: ExtMessage, _sender, sendResponse) =>
       ocrTexts,
       backend,
       timings,
+      visionError: backend === "none" ? getVisionError() : undefined,
+      ocrError: getOcrError() || undefined,
+      opaqueRegionCount: msg.ocrRegions.length,
     });
-  })();
+  })().catch((e) => {
+    sendResponse({
+      type: "OFFSCREEN_RESULT",
+      visionBoxes: [],
+      ocrTexts: [],
+      backend: "none",
+      timings: {},
+      visionError: (e as Error).message,
+      opaqueRegionCount: (msg as { ocrRegions?: unknown[] }).ocrRegions?.length ?? 0,
+    });
+  });
 
   return true; // async response
 });

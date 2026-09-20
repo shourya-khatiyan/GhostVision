@@ -1,40 +1,65 @@
-// sandbox demo logic. draws a badge image with baked-in text (invisible to the DOM)
-// and wires up the action buttons so the ghostvision executor has real targets to click.
+// shared sandbox logic for all three pages. detects which page it is on by the
+// elements present and wires only those. draws the badge (personnel), wires the
+// anomaly actions (overview) and the report form (reports), and highlights nav.
 
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-mono/600.css";
+
+const NAVY = "#0b1e3b";
+const SAFFRON = "#ff671f";
+
+// mark the current page's nav link active
+function highlightNav() {
+  const path = location.pathname;
+  const page = path.includes("personnel") ? "Personnel" : path.includes("reports") ? "Reports" : "Overview";
+  for (const a of document.querySelectorAll(".nav-item")) {
+    a.classList.toggle("active", a.textContent.trim() === page);
+  }
+}
+
+// draw the clearance badge with baked-in PII (only vision+OCR can read it)
 function drawBadge() {
   const img = document.getElementById("badge");
   if (!img) return;
   const c = document.createElement("canvas");
-  c.width = 720;
+  c.width = 760;
   c.height = 260;
   const ctx = c.getContext("2d");
 
-  // card background
-  const grad = ctx.createLinearGradient(0, 0, 720, 260);
-  grad.addColorStop(0, "#12224a");
-  grad.addColorStop(1, "#0b1020");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 720, 260);
-  ctx.strokeStyle = "#2a3c66";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(6, 6, 708, 248);
+  ctx.fillStyle = NAVY;
+  ctx.fillRect(0, 0, 760, 260);
+  ctx.fillStyle = SAFFRON;
+  ctx.fillRect(0, 0, 8, 260);
 
-  // header
-  ctx.fillStyle = "#4da3ff";
-  ctx.font = "bold 26px Segoe UI, sans-serif";
-  ctx.fillText("ISRO // ACCESS BADGE", 28, 48);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "600 24px 'IBM Plex Sans', sans-serif";
+  ctx.fillText("ISRO · DEPARTMENT OF SPACE", 34, 50);
+  ctx.fillStyle = SAFFRON;
+  ctx.font = "500 13px 'IBM Plex Mono', monospace";
+  ctx.fillText("PERSONNEL ACCESS BADGE", 34, 74);
 
-  // baked-in PII (this is the point: only vision+OCR can read it)
-  ctx.fillStyle = "#e6ecff";
-  ctx.font = "20px Segoe UI, sans-serif";
-  ctx.fillText("Name:  Meghna Pillai", 28, 100);
-  ctx.fillText("Badge ID:  ISRO-BLR-88213", 28, 134);
-  ctx.fillText("Phone:  +91 97310 44821", 28, 168);
-  ctx.fillText("Email:  meghna.pillai@isro.gov.in", 28, 202);
+  ctx.strokeStyle = "rgba(255,255,255,0.15)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(34, 92);
+  ctx.lineTo(726, 92);
+  ctx.stroke();
 
-  ctx.fillStyle = "#ffca4d";
-  ctx.font = "12px Segoe UI, sans-serif";
-  ctx.fillText("CONFIDENTIAL - internal identity credential", 28, 236);
+  ctx.fillStyle = "#dfe7f3";
+  ctx.font = "400 19px 'IBM Plex Mono', monospace";
+  ctx.fillText("Name:      Meghna Pillai", 34, 130);
+  ctx.fillText("Badge ID:  ISRO-BLR-88213", 34, 162);
+  ctx.fillText("Phone:     +91 97310 44821", 34, 194);
+  ctx.fillText("Email:     meghna.pillai@isro.gov.in", 34, 226);
+
+  ctx.fillStyle = SAFFRON;
+  ctx.font = "500 11px 'IBM Plex Mono', monospace";
+  ctx.fillText("CONFIDENTIAL — INTERNAL IDENTITY CREDENTIAL", 400, 250);
 
   img.src = c.toDataURL("image/png");
 }
@@ -48,24 +73,50 @@ function toast(msg) {
   t._timer = setTimeout(() => (t.hidden = true), 2600);
 }
 
-function wireActions() {
-  const map = {
-    "btn-ack": "Anomaly acknowledged.",
-    "btn-escalate": "Anomaly ANOM-4471 escalated to L1 review.",
-    "btn-report": "Draft report generated.",
-  };
-  for (const [id, msg] of Object.entries(map)) {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener("click", () => toast(msg));
-  }
+// flip the open anomaly pill to a new state so the agent's action is visible
+function setAnomalyState(label, cls) {
+  const pill = document.querySelector(".card .pill.warn, .card .pill.state");
+  if (!pill) return;
+  pill.textContent = label;
+  pill.classList.remove("warn");
+  pill.classList.add("state", cls);
+}
+
+// overview page: anomaly buttons
+function wireAnomaly() {
+  const ack = document.getElementById("btn-ack");
+  const esc = document.getElementById("btn-escalate");
+  if (!ack && !esc) return;
+  if (ack) ack.addEventListener("click", () => {
+    setAnomalyState("ACKNOWLEDGED", "ok");
+    toast("Anomaly acknowledged.");
+  });
+  if (esc) esc.addEventListener("click", () => {
+    setAnomalyState("ESCALATED · L1", "danger");
+    toast("Anomaly ANOM-4471 escalated to L1 review.");
+  });
+}
+
+// reports page: form submit
+function wireForm() {
   const form = document.getElementById("report-form");
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      toast("Anomaly report submitted.");
-    });
+  if (!form) return;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.classList.add("submitted");
+    toast("Anomaly report submitted.");
+  });
+}
+
+function init() {
+  highlightNav();
+  wireAnomaly();
+  wireForm();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawBadge);
+  } else {
+    drawBadge();
   }
 }
 
-drawBadge();
-wireActions();
+init();

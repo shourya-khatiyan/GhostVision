@@ -16,6 +16,7 @@ export function emptyMetrics(): RunMetrics {
     domCount: 0,
     visionCount: 0,
     ocrCount: 0,
+    opaqueCount: 0,
     piiDetected: 0,
     redactedCount: 0,
     allowedCount: 0,

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISRO MOSDAC - On-console Personnel (Restricted)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="gov-strip">
+      <div class="gov-inner">
+        <span class="gov-hi">भारत सरकार</span>
+        <span class="gov-sep">|</span>
+        <span>Government of India</span>
+        <span class="gov-sep">|</span>
+        <span>Department of Space</span>
+        <span class="gov-right">Session: MOSDAC-OPS &nbsp;·&nbsp; भारतीय मानक समय (IST)</span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="mh-inner">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="#ff671f" stroke-width="2" />
+              <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,.25)" stroke-width="1" />
+              <ellipse cx="32" cy="32" rx="27" ry="11" stroke="#ff671f" stroke-width="1.5" transform="rotate(-28 32 32)" />
+              <path d="M32 14c6 6 6 20 0 36-6-16-6-30 0-36Z" fill="#ff671f" />
+              <circle cx="32" cy="30" r="3.4" fill="#0b1e3b" stroke="#fff" stroke-width="1.4" />
+              <circle cx="49" cy="20" r="2" fill="#fff" />
+            </svg>
+          </span>
+          <div class="brand-txt">
+            <div class="org-hi" data-gv-sensitivity="allow">भारतीय अंतरिक्ष अनुसंधान संगठन</div>
+            <div class="org-en" data-gv-sensitivity="allow">Indian Space Research Organisation</div>
+            <div class="org-sub" data-gv-sensitivity="allow">MOSDAC · Mission Operations Console</div>
+          </div>
+        </div>
+
+        <div class="mh-right">
+          <div class="classif" data-gv-sensitivity="allow">
+            <span class="classif-dot"></span> CONFIDENTIAL // RESTRICTED
+          </div>
+          <div class="user">
+            <span class="uname" data-gv-sensitivity="never" data-gv-type="PERSON">Dr. Ananya Krishnan</span>
+            <span class="urole" data-gv-sensitivity="allow">Flight Director · Console A</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mh-nav" aria-label="Console sections">
+        <a class="nav-item" href="/index.html" data-gv-sensitivity="allow">Overview</a>
+        <a class="nav-item" href="/personnel.html" data-gv-sensitivity="allow">Personnel</a>
+        <a class="nav-item" href="/reports.html" data-gv-sensitivity="allow">Reports</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- personnel roster: names/emails/phones are sensitive PII -->
+      <section class="card wide">
+        <div class="card-h">
+          <h2 data-gv-sensitivity="allow">On-console Personnel</h2>
+          <span class="pill" data-gv-sensitivity="allow">3 on shift</span>
+        </div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th data-gv-sensitivity="allow">Name</th>
+              <th data-gv-sensitivity="allow">Role</th>
+              <th data-gv-sensitivity="allow">Email</th>
+              <th data-gv-sensitivity="allow">Phone</th>
+              <th data-gv-sensitivity="allow">Clearance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-gv-sensitivity="never" data-gv-type="PERSON">Rahul Menon</td>
+              <td data-gv-sensitivity="allow">GNC Engineer</td>
+              <td class="mono" data-gv-sensitivity="never" data-gv-type="EMAIL">rahul.menon@isro.gov.in</td>
+              <td class="mono" data-gv-sensitivity="never" data-gv-type="PHONE">+91 98450 11234</td>
+              <td data-gv-sensitivity="conditional" data-gv-type="CLEARANCE"><span class="clr">L4</span></td>
+            </tr>
+            <tr>
+              <td data-gv-sensitivity="never" data-gv-type="PERSON">Sneha Iyer</td>
+              <td data-gv-sensitivity="allow">Propulsion</td>
+              <td class="mono" data-gv-sensitivity="never" data-gv-type="EMAIL">sneha.iyer@isro.gov.in</td>
+              <td class="mono" data-gv-sensitivity="never" data-gv-type="PHONE">+91 99860 55712</td>
+              <td data-gv-sensitivity="conditional" data-gv-type="CLEARANCE"><span class="clr">L5</span></td>
+            </tr>
+            <tr>
+              <td data-gv-sensitivity="never" data-gv-type="PERSON">Vikram Rao</td>
+              <td data-gv-sensitivity="allow">Comms</td>
+              <td class="mono" data-gv-sensitivity="never" data-gv-type="EMAIL">vikram.rao@isro.gov.in</td>
+              <td class="mono" data-gv-sensitivity="never" data-gv-type="PHONE">+91 90080 33190</td>
+              <td data-gv-sensitivity="conditional" data-gv-type="CLEARANCE"><span class="clr">L4</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- image with baked-in text: DOM cannot read this, only vision+OCR can -->
+      <section class="card wide">
+        <div class="card-h">
+          <h2 data-gv-sensitivity="allow">Scanned Clearance Badge</h2>
+          <span class="pill" data-gv-sensitivity="allow">image · no DOM text</span>
+        </div>
+        <img id="badge" class="badge" alt="badge" data-gv-sensitivity="never" data-gv-type="IMAGE_PII" />
+        <p class="hint" data-gv-sensitivity="allow">
+          This badge is a raster image. Its text (name, ID, phone) is invisible to the DOM and is
+          only caught by GhostVision's on-device vision + OCR path.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-ft">
+      <div class="ft-inner" data-gv-sensitivity="allow">
+        <span>© Indian Space Research Organisation · Department of Space</span>
+        <span class="ft-note">Internal use only — not authorised for external AI tools</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,26 +1,26 @@
-# Vision model (WebRedact -> ONNX)
+# Vision model (WebRedact → ONNX)
 
 GhostVision's on-device vision path uses **WebRedact** from the WebPII benchmark
-(CC-BY-SA-4.0): a YOLO-style detector that localizes `text` and `image` regions
-in web screenshots at ~20 ms CPU (0.753 mAP@50). Source: https://webpii.github.io/
-and https://github.com/WebPII/models
+(CC-BY-SA-4.0): a YOLO-style detector for `text` / `image` regions in screenshots.
 
-WebRedact ships as OpenVINO IR (`nano640.xml` / `nano640.bin`), which browsers
-cannot run. We convert it to ONNX so `onnxruntime-web` can run it under WebGPU/WASM.
+Source: https://github.com/WebPII/models (files under `webredact/`)
 
 ## Convert
 
 ```bash
-pip install openvino2onnx openvino
+pip install openvino2onnx openvino onnx
 python models/convert_ir_to_onnx.py
+npm run build:extension
 ```
 
-This downloads the IR from the WebPII repo, converts to `webredact.onnx`, and
-copies it to `extension/public/models/webredact.onnx` (picked up by the build).
+This downloads `nano640.xml` + `nano640.bin`, converts to `webredact.onnx`
+(~12 MB), and copies it into `extension/public/models/`.
+
+**Note:** `onnx>=1.20` removed `onnx.mapping`, which breaks stock `openvino2onnx`.
+The convert script installs a compatibility shim automatically — you do not need
+to downgrade onnx.
 
 ## Fallback
 
-If conversion fails or the file is absent, the extension still runs: the vision
-backend reports `none` and privacy filtering falls back to DOM + regex + OCR.
-You can drop any YOLOv8-format ONNX detector (2 classes: text, image) at
-`extension/public/models/webredact.onnx` instead.
+If the ONNX file is absent, the extension still runs: vision backend reports
+`none` and privacy filtering uses DOM + regex + OCR.

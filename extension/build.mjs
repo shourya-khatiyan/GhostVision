@@ -28,7 +28,7 @@ const entries = {
   background: "src/background.ts",
   content: "src/content.ts",
   offscreen: "src/offscreen.ts",
-  popup: "src/popup/popup.ts",
+  sidepanel: "src/sidepanel/sidepanel.ts",
 };
 
 /** copy a single file if it exists */
@@ -57,13 +57,37 @@ function copyInto(fromDir, toDir, { recursive = false } = {}) {
   return n;
 }
 
+// self-hosted side-panel fonts (IBM Plex) so the ui works fully offline
+const FONT_FILES = [
+  "ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2",
+  "ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2",
+  "ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2",
+  "ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2",
+  "ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+  "ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
+  "ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2",
+];
+
+/** copy the popup font files into dist/fonts */
+function copyFonts() {
+  let n = 0;
+  for (const rel of FONT_FILES) {
+    const from = pkg(join("@fontsource", rel));
+    const to = join(dist, "fonts", rel.split("/").pop());
+    if (copyFile(from, to)) n++;
+  }
+  return n;
+}
+
 /** copy html/css/manifest and the runtime assets */
 function copyStatic() {
   copyFile(join(root, "manifest.json"), join(dist, "manifest.json"));
   copyFile(join(root, "src/offscreen.html"), join(dist, "offscreen.html"));
-  copyFile(join(root, "src/popup/popup.html"), join(dist, "popup.html"));
-  copyFile(join(root, "src/popup/popup.css"), join(dist, "popup.css"));
+  copyFile(join(root, "src/sidepanel/sidepanel.html"), join(dist, "sidepanel.html"));
+  copyFile(join(root, "src/sidepanel/sidepanel.css"), join(dist, "sidepanel.css"));
   copyFile(join(root, "src/panel/panel.css"), join(dist, "panel.css"));
+
+  const fontN = copyFonts();
 
   // onnxruntime-web wasm + worker glue
   const ortN = copyInto(pkg("onnxruntime-web/dist"), join(dist, "ort"));
@@ -79,7 +103,7 @@ function copyStatic() {
   const mdN = copyInto(join(root, "public/models"), join(dist, "models"));
 
   console.log(
-    `[assets] ort:${ortN} tesseract-worker:${twN ? 1 : 0} tesseract-core:${tcN} models:${mdN}`
+    `[assets] ort:${ortN} tesseract-worker:${twN ? 1 : 0} tesseract-core:${tcN} models:${mdN} fonts:${fontN}`
   );
   if (ortN === 0)
     console.warn("[assets] onnxruntime-web not found - run npm install first");

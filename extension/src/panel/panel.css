@@ -1,13 +1,113 @@
-/* injected on every page so ghostvision can outline its decisions live */
+/* injected on every page so ghostvision can show its decisions live.
+   restrained outlines (no glow) + a small corner tag so the redaction
+   is legible on top of any host site. */
+
 .gv-redacted {
-  outline: 2px solid #ff5c7a !important;
-  outline-offset: 1px;
+  outline: 1.5px solid #f0555b !important;
+  outline-offset: 2px;
   border-radius: 3px;
-  background: rgba(255, 92, 122, 0.08) !important;
-  transition: outline-color 0.15s ease;
+  background: rgba(240, 85, 91, 0.07) !important;
+  position: relative;
+  transition: outline-color 0.15s ease, background 0.15s ease;
 }
 .gv-allowed {
-  outline: 2px solid #3ddc97 !important;
-  outline-offset: 1px;
+  outline: 1.5px dashed rgba(55, 201, 138, 0.75) !important;
+  outline-offset: 2px;
   border-radius: 3px;
+}
+/* firewall off: sensitive value sent to the cloud unprotected */
+.gv-leaked {
+  outline: 1.5px solid #e0a63c !important;
+  outline-offset: 2px;
+  border-radius: 3px;
+  background: rgba(224, 166, 60, 0.1) !important;
+  position: relative;
+}
+
+/* corner tag identifying what the firewall did (kept tiny + non-intrusive) */
+.gv-redacted::after,
+.gv-allowed::after,
+.gv-leaked::after {
+  position: absolute;
+  top: -8px;
+  left: -1px;
+  padding: 1px 5px;
+  font: 600 9px/1.4 "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  color: #0d0e10;
+  pointer-events: none;
+  z-index: 2147483000;
+  white-space: nowrap;
+}
+.gv-redacted::after {
+  content: "redacted";
+  background: #f0555b;
+}
+.gv-allowed::after {
+  content: "sent";
+  background: #37c98a;
+}
+.gv-leaked::after {
+  content: "leaked";
+  background: #e0a63c;
+}
+
+/* form controls (input/select/textarea) can't render ::after tags, so give them
+   a bold ring + fill instead — otherwise redacted fields look unmarked. */
+input.gv-redacted, select.gv-redacted, textarea.gv-redacted {
+  outline: 2px solid #f0555b !important;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px rgba(240, 85, 91, 0.25) !important;
+  background: rgba(240, 85, 91, 0.12) !important;
+}
+input.gv-leaked, select.gv-leaked, textarea.gv-leaked {
+  outline: 2px solid #e0a63c !important;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px rgba(224, 166, 60, 0.25) !important;
+  background: rgba(224, 166, 60, 0.14) !important;
+}
+input.gv-allowed, select.gv-allowed, textarea.gv-allowed {
+  outline: 1.5px dashed rgba(55, 201, 138, 0.85) !important;
+  outline-offset: 1px;
+}
+
+/* floating "agent is acting" pill so the browser control is visible to judges */
+.gv-acting {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+  padding: 9px 13px;
+  font: 600 12px/1.3 "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  color: #f3f5f8;
+  background: #0b1e3b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(11, 30, 59, 0.35);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 2147483001;
+}
+.gv-acting.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gv-acting-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff671f;
+  animation: gv-acting-pulse 1s ease infinite;
+}
+@keyframes gv-acting-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
 }

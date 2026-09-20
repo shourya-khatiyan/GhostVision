@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISRO MOSDAC - File Anomaly Report (Restricted)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="gov-strip">
+      <div class="gov-inner">
+        <span class="gov-hi">भारत सरकार</span>
+        <span class="gov-sep">|</span>
+        <span>Government of India</span>
+        <span class="gov-sep">|</span>
+        <span>Department of Space</span>
+        <span class="gov-right">Session: MOSDAC-OPS &nbsp;·&nbsp; भारतीय मानक समय (IST)</span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="mh-inner">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="#ff671f" stroke-width="2" />
+              <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,.25)" stroke-width="1" />
+              <ellipse cx="32" cy="32" rx="27" ry="11" stroke="#ff671f" stroke-width="1.5" transform="rotate(-28 32 32)" />
+              <path d="M32 14c6 6 6 20 0 36-6-16-6-30 0-36Z" fill="#ff671f" />
+              <circle cx="32" cy="30" r="3.4" fill="#0b1e3b" stroke="#fff" stroke-width="1.4" />
+              <circle cx="49" cy="20" r="2" fill="#fff" />
+            </svg>
+          </span>
+          <div class="brand-txt">
+            <div class="org-hi" data-gv-sensitivity="allow">भारतीय अंतरिक्ष अनुसंधान संगठन</div>
+            <div class="org-en" data-gv-sensitivity="allow">Indian Space Research Organisation</div>
+            <div class="org-sub" data-gv-sensitivity="allow">MOSDAC · Mission Operations Console</div>
+          </div>
+        </div>
+
+        <div class="mh-right">
+          <div class="classif" data-gv-sensitivity="allow">
+            <span class="classif-dot"></span> CONFIDENTIAL // RESTRICTED
+          </div>
+          <div class="user">
+            <span class="uname" data-gv-sensitivity="never" data-gv-type="PERSON">Dr. Ananya Krishnan</span>
+            <span class="urole" data-gv-sensitivity="allow">Flight Director · Console A</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mh-nav" aria-label="Console sections">
+        <a class="nav-item" href="/index.html" data-gv-sensitivity="allow">Overview</a>
+        <a class="nav-item" href="/personnel.html" data-gv-sensitivity="allow">Personnel</a>
+        <a class="nav-item" href="/reports.html" data-gv-sensitivity="allow">Reports</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- anomaly report form: contains never-secrets (OTP/access key) -->
+      <section class="card wide">
+        <div class="card-h">
+          <h2 data-gv-sensitivity="allow">File Anomaly Report</h2>
+          <span class="pill warn" data-gv-sensitivity="allow">ANOM-4471</span>
+        </div>
+        <form id="report-form" class="form">
+          <label>
+            <span data-gv-sensitivity="allow">Reporter name</span>
+            <input name="reporter" type="text" autocomplete="name"
+                   data-gv-sensitivity="never" data-gv-type="PERSON" value="Dr. Ananya Krishnan" />
+          </label>
+          <label>
+            <span data-gv-sensitivity="allow">Reporter email</span>
+            <input name="email" type="email" autocomplete="email"
+                   data-gv-sensitivity="never" data-gv-type="EMAIL" value="ananya.k@isro.gov.in" />
+          </label>
+          <label>
+            <span data-gv-sensitivity="allow">Subsystem</span>
+            <select name="subsystem" data-gv-sensitivity="allow">
+              <option>Attitude Control</option>
+              <option>Propulsion</option>
+              <option>Power</option>
+              <option>Comms</option>
+            </select>
+          </label>
+          <label>
+            <span data-gv-sensitivity="allow">Severity</span>
+            <select name="severity" data-gv-sensitivity="allow">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+          </label>
+          <label class="full">
+            <span data-gv-sensitivity="allow">Description</span>
+            <textarea name="description" rows="3" data-gv-sensitivity="allow"
+              placeholder="Describe the anomaly..."></textarea>
+          </label>
+          <label>
+            <span data-gv-sensitivity="allow">Ground station access key</span>
+            <input name="accesskey" type="password" autocomplete="off"
+                   data-gv-sensitivity="never" data-gv-type="SECRET" value="GS-9f3a-KEY-77c1" />
+          </label>
+          <label>
+            <span data-gv-sensitivity="allow">2FA OTP</span>
+            <input name="otp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                   data-gv-sensitivity="never" data-gv-type="OTP" value="482913" />
+          </label>
+          <button type="submit" id="btn-submit" class="btn primary full" data-gv-sensitivity="allow">Submit Report</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-ft">
+      <div class="ft-inner" data-gv-sensitivity="allow">
+        <span>© Indian Space Research Organisation · Department of Space</span>
+        <span class="ft-note">Internal use only — not authorised for external AI tools</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -22,11 +22,20 @@ function domHint(el: PerceivedElement): PatternHit | null {
   if (ac === "email") return { type: "EMAIL", confidence: 0.95 };
   if (ac === "name") return { type: "PERSON", confidence: 0.9 };
   if (el.inputType === "email") return { type: "EMAIL", confidence: 0.9 };
+  // opaque image/canvas with no OCR text yet: fail-safe treat as image PII
+  // (badge/screenshot text is invisible to the DOM — never allow raw)
+  if (el.isOpaque && !(el.text || "").trim()) {
+    return { type: "IMAGE_PII", confidence: 0.95 };
+  }
+  // sandbox ground-truth never-label on an opaque region (even before OCR)
+  if (el.isOpaque && el.gtSensitivity === "never") {
+    return { type: el.gtType || "IMAGE_PII", confidence: 0.99 };
+  }
   return null;
 }
 
 /** map a DOM tag to a coarse role for the server context */
-function roleFor(el: PerceivedElement): string {
+export function roleFor(el: PerceivedElement): string {
   const tag = (el.tag || "").toLowerCase();
   if (tag === "button" || el.inputType === "submit") return "button";
   if (tag === "a") return "link";

@@ -1,45 +1,39 @@
 // on-device vision model (runs in the offscreen document, which can access WebGPU).
-// loads a YOLO-style ONNX detector (WebRedact converted to ONNX) and returns
-// text/image region boxes from a screenshot. degrades to "none" backend when
-// no model file is present, so the extension still works via DOM + OCR.
+// loads WebRedact (YOLO-style ONNX) and returns text/image region boxes.
+// degrades to backend "none" only after a real load attempt fails.
 
 import * as ort from "onnxruntime-web";
 import type { VisionBox, Rect } from "../types";
 
 const MODEL_URL = chrome.runtime.getURL("models/webredact.onnx");
-const INPUT = 640; // WebRedact nano is trained at 640x640
-const CONF = 0.3;
+const INPUT = 640;
+const CONF = 0.25;
 const IOU = 0.45;
 const CLASSES: Array<"text" | "image"> = ["text", "image"];
 
 let session: ort.InferenceSession | null = null;
 let backend = "none";
+let lastError = "";
 let triedInit = false;
 
 /** point onnxruntime-web at the locally bundled wasm binaries */
 function configureOrt() {
   ort.env.wasm.wasmPaths = chrome.runtime.getURL("ort/");
-  ort.env.wasm.numThreads = 1; // service-worker friendly; avoids cross-origin isolation needs
+  ort.env.wasm.numThreads = 1;
 }
 
-/** returns true if a model file is actually available */
-async function modelExists(): Promise<boolean> {
-  const res = await fetch(MODEL_URL, { method: "HEAD" });
-  return res.ok;
-}
-
-/** lazily create the inference session, preferring WebGPU then WASM */
+/**
+ * lazily create the inference session.
+ * skip HEAD probes (unreliable on chrome-extension://) — try loading directly.
+ */
 export async function initVision(): Promise<string> {
   if (triedInit) return backend;
   triedInit = true;
   configureOrt();
 
-  if (!(await modelExists())) {
-    backend = "none";
-    return backend;
-  }
-
   const providers: Array<"webgpu" | "wasm"> = ["webgpu", "wasm"];
+  const errors: string[] = [];
+
   for (const ep of providers) {
     try {
       session = await ort.InferenceSession.create(MODEL_URL, {
@@ -47,13 +41,20 @@ export async function initVision(): Promise<string> {
         graphOptimizationLevel: "all",
       });
       backend = ep;
+      lastError = "";
+      console.info(`[vision] loaded webredact.onnx via ${ep}`);
       return backend;
     } catch (e) {
-      // this provider is unavailable on this machine; try the next real one.
-      console.warn(`[vision] provider ${ep} unavailable:`, (e as Error).message);
+      const msg = (e as Error).message || String(e);
+      errors.push(`${ep}: ${msg}`);
+      console.warn(`[vision] provider ${ep} failed:`, msg);
+      session = null;
     }
   }
+
   backend = "none";
+  lastError = errors.join(" | ") || "model load failed";
+  console.error("[vision] unavailable:", lastError);
   return backend;
 }
 
@@ -61,7 +62,19 @@ export function getBackend(): string {
   return backend;
 }
 
-/** letterbox an ImageData into a 640x640 NCHW float tensor */
+export function getVisionError(): string {
+  return lastError;
+}
+
+/** allow a later run to retry after a failed init (e.g. model just bundled) */
+export function resetVision(): void {
+  triedInit = false;
+  session = null;
+  backend = "none";
+  lastError = "";
+}
+
+/** letterbox ImageData into a 640x640 NCHW float tensor */
 function preprocess(img: ImageData): { data: Float32Array; scale: number; padX: number; padY: number } {
   const scale = Math.min(INPUT / img.width, INPUT / img.height);
   const nw = Math.round(img.width * scale);
@@ -71,7 +84,7 @@ function preprocess(img: ImageData): { data: Float32Array; scale: number; padX: 
 
   const canvas = new OffscreenCanvas(INPUT, INPUT);
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#727272"; // grey pad, matches yolo convention
+  ctx.fillStyle = "#727272";
   ctx.fillRect(0, 0, INPUT, INPUT);
   const tmp = new OffscreenCanvas(img.width, img.height);
   tmp.getContext("2d")!.putImageData(img, 0, 0);
@@ -81,16 +94,15 @@ function preprocess(img: ImageData): { data: Float32Array; scale: number; padX: 
   const data = new Float32Array(INPUT * INPUT * 3);
   const plane = INPUT * INPUT;
   for (let p = 0; p < plane; p++) {
-    data[p] = resized[p * 4] / 255; // R
-    data[p + plane] = resized[p * 4 + 1] / 255; // G
-    data[p + 2 * plane] = resized[p * 4 + 2] / 255; // B
+    data[p] = resized[p * 4] / 255;
+    data[p + plane] = resized[p * 4 + 1] / 255;
+    data[p + 2 * plane] = resized[p * 4 + 2] / 255;
   }
   return { data, scale, padX, padY };
 }
 
 interface Cand { rect: Rect; score: number; cls: number; }
 
-/** simple IoU-based non-max suppression */
 function nms(cands: Cand[]): Cand[] {
   cands.sort((a, b) => b.score - a.score);
   const keep: Cand[] = [];
@@ -111,10 +123,7 @@ function nms(cands: Cand[]): Cand[] {
   return keep;
 }
 
-/**
- * run detection on a screenshot ImageData.
- * returns boxes in original screenshot pixel coordinates.
- */
+/** run detection; boxes are in original screenshot pixel coordinates */
 export async function detect(img: ImageData): Promise<VisionBox[]> {
   if (!session) return [];
   const { data, scale, padX, padY } = preprocess(img);
@@ -122,36 +131,65 @@ export async function detect(img: ImageData): Promise<VisionBox[]> {
   const feeds: Record<string, ort.Tensor> = { [session.inputNames[0]]: input };
   const out = await session.run(feeds);
   const t = out[session.outputNames[0]];
-  const dims = t.dims; // yolov8: [1, 4+nc, N]
+  const dims = t.dims;
   const arr = t.data as Float32Array;
 
-  const nc = CLASSES.length;
-  const rows = dims[1]; // 4 + nc
-  const n = dims[2];
-  const cands: Cand[] = [];
-
-  // data laid out channel-major: value(row, i) = arr[row*n + i]
-  for (let i = 0; i < n; i++) {
-    let bestCls = 0;
-    let bestScore = 0;
-    for (let c = 0; c < nc; c++) {
-      const s = arr[(4 + c) * n + i];
-      if (s > bestScore) { bestScore = s; bestCls = c; }
+  // support yolov8 [1, 4+nc, N] and some exports [1, N, 4+nc]
+  let cands: Cand[] = [];
+  if (dims.length === 3 && dims[1] === 4 + CLASSES.length) {
+    const n = dims[2];
+    for (let i = 0; i < n; i++) {
+      let bestCls = 0;
+      let bestScore = 0;
+      for (let c = 0; c < CLASSES.length; c++) {
+        const s = arr[(4 + c) * n + i];
+        if (s > bestScore) { bestScore = s; bestCls = c; }
+      }
+      if (bestScore < CONF) continue;
+      const cx = arr[0 * n + i];
+      const cy = arr[1 * n + i];
+      const w = arr[2 * n + i];
+      const h = arr[3 * n + i];
+      cands.push({
+        rect: {
+          x: (cx - w / 2 - padX) / scale,
+          y: (cy - h / 2 - padY) / scale,
+          width: w / scale,
+          height: h / scale,
+        },
+        score: bestScore,
+        cls: bestCls,
+      });
     }
-    if (bestScore < CONF) continue;
-    const cx = arr[0 * n + i];
-    const cy = arr[1 * n + i];
-    const w = arr[2 * n + i];
-    const h = arr[3 * n + i];
-    // undo letterbox back to original pixels
-    const x = (cx - w / 2 - padX) / scale;
-    const y = (cy - h / 2 - padY) / scale;
-    cands.push({
-      rect: { x, y, width: w / scale, height: h / scale },
-      score: bestScore,
-      cls: bestCls,
-    });
-    void rows;
+  } else if (dims.length === 3 && dims[2] === 4 + CLASSES.length) {
+    const n = dims[1];
+    const stride = dims[2];
+    for (let i = 0; i < n; i++) {
+      const base = i * stride;
+      let bestCls = 0;
+      let bestScore = 0;
+      for (let c = 0; c < CLASSES.length; c++) {
+        const s = arr[base + 4 + c];
+        if (s > bestScore) { bestScore = s; bestCls = c; }
+      }
+      if (bestScore < CONF) continue;
+      const cx = arr[base];
+      const cy = arr[base + 1];
+      const w = arr[base + 2];
+      const h = arr[base + 3];
+      cands.push({
+        rect: {
+          x: (cx - w / 2 - padX) / scale,
+          y: (cy - h / 2 - padY) / scale,
+          width: w / scale,
+          height: h / scale,
+        },
+        score: bestScore,
+        cls: bestCls,
+      });
+    }
+  } else {
+    console.warn("[vision] unexpected output shape", dims);
   }
 
   return nms(cands).map((c) => ({ cls: CLASSES[c.cls], score: c.score, rect: c.rect }));

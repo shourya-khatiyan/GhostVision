@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GhostVision</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="hd">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5l-8-3Z" />
+          <circle cx="12" cy="11" r="2.2" />
+          <path d="M7 11c1.6-2.4 8.4-2.4 10 0-1.6 2.4-8.4 2.4-10 0Z" />
+        </svg>
+      </span>
+      <div class="name">GhostVision</div>
+      <div class="hd-actions">
+        <button class="fw-btn on" id="fw-toggle" role="switch" aria-checked="true" title="Toggle the privacy firewall">
+          <span class="fw-dot"></span><span class="fw-txt" id="fw-txt">Firewall on</span>
+        </button>
+        <button class="mx-btn" id="mx-toggle" title="Show metrics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" /><rect x="7" y="11" width="3" height="6" rx="1" /><rect x="13" y="7" width="3" height="10" rx="1" />
+          </svg>
+          <span class="mx-alert" id="mx-alert" hidden></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- the side panel is the chatbot -->
+    <main class="chat" id="chat">
+      <div class="msg bot">
+        <div class="bubble">
+          Hi — I'm your on-device agent. Ask me to act on this page (for example
+          <em>"escalate the anomaly"</em>). With the firewall on, I redact sensitive
+          data and ask before sending anything to the cloud.
+        </div>
+      </div>
+    </main>
+
+    <section id="status" class="status" hidden></section>
+
+    <section class="compose">
+      <div class="presets">
+        <button class="chip" data-task="Escalate the open anomaly and file its report">Escalate + file report</button>
+        <button class="chip" data-task="Notify the on-call GNC engineer about the telemetry drift and file the report">Notify GNC engineer</button>
+        <button class="chip" data-task="Acknowledge the anomaly, check the badge holder's clearance, and file the report">Acknowledge + attach badge</button>
+      </div>
+      <div class="composer-row">
+        <textarea id="task" rows="1" placeholder="Message the agent&#8230;"></textarea>
+        <button id="run" class="run icon" title="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7Z" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- floating, collapsible metrics dashboard -->
+    <aside class="mx" id="mx" hidden aria-label="Metrics dashboard">
+      <div class="mx-h">
+        <span class="mx-title">Metrics</span>
+        <span class="conn" id="conn" title="Reasoning server"><span class="dot"></span><span id="conn-t">checking</span></span>
+        <button class="mx-close" id="mx-close" title="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="mx-body">
+        <div id="metrics-empty" class="empty">Run a request to see redaction stats, perception metrics, and what the cloud received.</div>
+
+        <div id="result" hidden>
+          <div class="verdict" id="verdict">
+            <span class="verdict-n" id="leakn">0</span>
+            <div class="verdict-l">
+              <div class="verdict-t" id="verdict-t">No data leaked</div>
+              <div class="verdict-s">real values sent to cloud</div>
+            </div>
+            <svg class="verdict-ic" id="verdict-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5l-8-3Z" />
+              <path d="m9 11.5 2 2 4-4" />
+            </svg>
+          </div>
+
+          <div class="mx-grid">
+            <div class="cell"><span class="cell-n" id="m-pii">0</span><span class="cell-l">PII</span></div>
+            <div class="cell red"><span class="cell-n" id="m-red">0</span><span class="cell-l">redacted</span></div>
+            <div class="cell grn"><span class="cell-n" id="m-allow">0</span><span class="cell-l">allowed</span></div>
+            <div class="cell"><span class="cell-n" id="m-dom">0</span><span class="cell-l">DOM</span></div>
+            <div class="cell"><span class="cell-n" id="m-ocr">0</span><span class="cell-l">OCR</span></div>
+            <div class="cell"><span class="cell-n" id="m-vis">0</span><span class="cell-l">vision</span></div>
+          </div>
+
+          <div class="rows">
+            <div class="lrow"><span>Vision backend</span><b id="m-backend">-</b></div>
+            <div class="lrow"><span>End-to-end</span><b id="m-e2e">-</b></div>
+          </div>
+          <p id="vision-note" class="vision-note" hidden></p>
+          <div id="timings" class="timings"></div>
+
+          <details class="disc">
+            <summary>AI action<svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <pre id="action" class="pre"></pre>
+          </details>
+          <details class="disc">
+            <summary>Payload sent to cloud<svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <pre id="sanitized" class="pre"></pre>
+          </details>
+        </div>
+
+        <div class="cloud">
+          <div class="cloud-h"><span>What the cloud saw</span><button id="cloud-clear" class="mini">clear</button></div>
+          <div id="cloud-log" class="cloud-log"><div class="cloud-empty">Nothing sent yet.</div></div>
+        </div>
+
+        <div class="mx-ft">
+          <label class="field-l" for="server">Reasoning server</label>
+          <input id="server" class="server" placeholder="http://127.0.0.1:8000" />
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
