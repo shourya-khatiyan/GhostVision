@@ -138,7 +138,7 @@ export function mountHero(canvas) {
     }
   };
 
-  const state = { boost: 0, turn: 0, mx: 0, my: 0, cx: 0, cy: 0, glow: 0 };
+  const state = { dist: 15, boost: 0, turn: 0, mx: 0, my: 0, cx: 0, cy: 0, glow: 0 };
   const ease = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const H = 0.36; // label height in world units
 
@@ -173,7 +173,7 @@ export function mountHero(canvas) {
     const f = Math.min(1, dt * 3);
     state.cx += (state.mx - state.cx) * f;
     state.cy += (state.my - state.cy) * f;
-    camera.position.set(Math.sin(state.turn) * 15 + state.cx * 0.7, 0.4 - state.cy * 0.5, Math.cos(state.turn) * 15);
+    camera.position.set(Math.sin(state.turn) * state.dist + state.cx * 0.7, 0.4 - state.cy * 0.5, Math.cos(state.turn) * state.dist);
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
@@ -184,6 +184,11 @@ export function mountHero(canvas) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    // phones: centre the shield above the headline and step back so it fits the narrow screen
+    const narrow = camera.aspect < 0.9;
+    world.position.set(narrow ? 0 : 3.4, narrow ? 2.6 : 0, 0);
+    world.rotation.y = narrow ? 0.45 : 0.32;
+    state.dist = narrow ? 26 : 15;
     if (reduced) draw(0);
   }
   new ResizeObserver(resize).observe(canvas);

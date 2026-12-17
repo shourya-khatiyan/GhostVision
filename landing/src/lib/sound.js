@@ -2,7 +2,7 @@
 // turns them on, because browsers block sound before a click anyway.
 
 let ctx = null;
-let on = localStorage.getItem("rdSound") === "on";
+let on = localStorage.getItem("rdSound") !== "off"; // on unless the visitor turned it off
 
 function ac() {
   ctx ??= new AudioContext();
