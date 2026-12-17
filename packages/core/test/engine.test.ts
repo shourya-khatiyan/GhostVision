@@ -153,3 +153,8 @@ test("hindi: vault tokens are stable for unicode values and rehydrate", () => {
   assert.ok(b.text.includes("[PHONE_1]"), b.text);
   assert.equal(vault.rehydrate(a.text), "नाम: रमेश वर्मा, मोबाइल ९८७६५४३२१०");
 });
+
+test("a broken %-escape in a form field does not stop detection", () => {
+  const r = analyze("name=Priya%zzSharma&phone=9876543210");
+  assert.ok(r.some((e) => e.type === "PHONE"));
+});

@@ -154,7 +154,9 @@ export const names: Recognizer = {
       if (/^[\p{L} .'’-]+$/u.test(v) && /\p{Lu}|\s/u.test(v)) out.push({ type: "PERSON", start: m.index! + m[0].lastIndexOf(v), end: m.index! + m[0].lastIndexOf(v) + v.length, text: v, score: 0.85, recognizer: "names", reason: "value of a name field" });
     }
     for (const m of text.matchAll(RE_FIELD)) {
-      const v = decodeURIComponent(m.groups!.v.replace(/\+/g, " "));
+      let v = m.groups!.v.replace(/\+/g, " ");
+      // a broken %-escape (e.g. "%zz") must not stop the whole scan
+      try { v = decodeURIComponent(v); } catch { /* keep the raw value */ }
       if (/^[A-Za-z][A-Za-z .'-]+$/.test(v)) out.push({ type: "PERSON", start: m.index! + m[0].indexOf(m.groups!.v), end: m.index! + m[0].length, text: m.groups!.v, score: 0.85, recognizer: "names", reason: "value of a name field" });
     }
     return out;
