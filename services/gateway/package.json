@@ -1,0 +1,9 @@
+{
+  "name": "@redact/gateway",
+  "private": true,
+  "version": "0.2.0",
+  "description": "OpenAI-compatible privacy gateway: masks prompts before they reach any LLM and restores real values in the reply.",
+  "type": "module",
+  "scripts": { "start": "tsx src/server.ts", "test": "tsx --test test/*.test.ts" },
+  "dependencies": { "@redact/core": "*" }
+}

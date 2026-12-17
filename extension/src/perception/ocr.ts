@@ -1,6 +1,6 @@
 // OCR for opaque regions (runs in the offscreen document, which has a DOM).
-// uses tesseract.js with locally bundled worker + core wasm. traineddata is
-// fetched once from the tessdata CDN (model weights only — no page pixels leave).
+// uses tesseract.js with locally bundled worker, core wasm and english model, so
+// OCR works offline and no page pixels or downloads leave the device.
 
 import { createWorker, type Worker } from "tesseract.js";
 import type { OcrRequestRegion } from "../types";
@@ -17,7 +17,7 @@ async function getWorker(): Promise<Worker | null> {
     worker = await createWorker("eng", 1, {
       workerPath: chrome.runtime.getURL("tesseract/worker.min.js"),
       corePath: chrome.runtime.getURL("tesseract/"),
-      langPath: "https://tessdata.projectnaptha.com/4.0.0",
+      langPath: chrome.runtime.getURL("tesseract/lang"),
       workerBlobURL: false,
       logger: () => {},
     });

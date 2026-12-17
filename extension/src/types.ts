@@ -27,6 +27,7 @@ export interface PerceivedElement {
   fieldName?: string;
   selector?: string; // css selector the executor can target
   isOpaque?: boolean; // img/canvas/svg/video -> needs OCR
+  camouflaged?: boolean; // text a human cannot see (tiny, same color as background, off-screen)
   // ground truth (only present on the sandbox for eval)
   gtSensitivity?: Sensitivity;
   gtType?: string;
@@ -106,6 +107,7 @@ export interface RunMetrics {
   visionError?: string; // why vision is none, if so
   ocrError?: string;
   mode?: "on" | "off"; // firewall state for this run
+  injections?: number; // page texts quarantined as likely prompt injection
 }
 
 // ---- message contracts ----
@@ -126,11 +128,16 @@ export type ExtMessage =
       reply: string;
       done: boolean;
       summary?: string;
+      plan?: string[];
       navigated: boolean;
       url: string;
       metrics: RunMetrics;
       leaked: number;
+      blocked?: string; // why the action was refused by the outbound allowlist
     }
+  | { type: "REDACT_FILE"; file: { name: string; type: string; b64: string }; vault: unknown; options: Record<string, unknown> }
+  | { type: "OFFSCREEN_REDACT_FILE"; file: { name: string; type: string; b64: string }; vault: unknown; options: Record<string, unknown> }
+  | { type: "OPEN_OPTIONS" }
   | { type: "EXTRACT_DOM" }
   | { type: "EXTRACT_DOM_RESULT"; elements: PerceivedElement[]; viewport: { width: number; height: number }; url: string; dpr: number }
   | { type: "OFFSCREEN_ANALYZE"; screenshot: string; ocrRegions: OcrRequestRegion[]; dpr: number }
@@ -144,7 +151,7 @@ export type ExtMessage =
       ocrError?: string;
       opaqueRegionCount?: number;
     }
-  | { type: "EXECUTE_ACTION"; action: AgentAction; mapping: Record<string, string> }
+  | { type: "EXECUTE_ACTION"; action: AgentAction; mapping: Record<string, string>; allowedOrigins: string[] }
   | { type: "EXECUTE_RESULT"; ok: boolean; detail?: string }
   // the metrics panel opened/closed; highlights are only visible while it's open
   | { type: "METRICS_VIEW"; open: boolean }

@@ -1,0 +1,112 @@
+{
+  "corpus": "hindi-corpus.json",
+  "cases": 24,
+  "labelledValues": 28,
+  "overall": {
+    "precision": 1,
+    "recall": 0.964,
+    "f1": 0.982,
+    "tp": 27,
+    "fp": 0,
+    "fn": 1
+  },
+  "leakRate": 0.036,
+  "leakedValues": 1,
+  "cleanSentences": 9,
+  "cleanSentencesFlagged": 0,
+  "msPerCase": 4.549,
+  "perType": {
+    "AADHAAR": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "ADDRESS": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "BANK_ACCOUNT": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "DOB": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "EMAIL": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "IFSC": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "PAN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "PERSON": {
+      "precision": 1,
+      "recall": 0.9,
+      "f1": 0.947,
+      "tp": 9,
+      "fp": 0,
+      "fn": 1
+    },
+    "PHONE": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "PIN_CODE": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "UPI_ID": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "leaks": [
+    "PERSON \"राम कुमार\" in: राम कुमार पुत्र श्याम लाल, मोबाइल 7012345678"
+  ],
+  "falsePositives": []
+}

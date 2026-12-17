@@ -1,0 +1,850 @@
+{
+  "about": "Second blind held-out set written without access to the engine code or earlier sets; all values are invented.",
+  "cases": [
+    {
+      "text": "Ananya Krishnamurthy\nSenior Data Analyst | Bengaluru\nananya.k.writes@protonmail.com | +91 98450 23817\nDOB: 14/07/1994\nSkills: SQL, Python, Tableau",
+      "entities": [
+        [
+          "PERSON",
+          "Ananya Krishnamurthy"
+        ],
+        [
+          "EMAIL",
+          "ananya.k.writes@protonmail.com"
+        ],
+        [
+          "PHONE",
+          "+91 98450 23817"
+        ],
+        [
+          "DOB",
+          "14/07/1994"
+        ]
+      ]
+    },
+    {
+      "text": "This Assured Shorthold Tenancy Agreement is made between Mr. Oliver Penhaligon (Landlord) and Ms. Priya Venkataraman (Tenant) for the property at Flat 3, 27 Wellesley Road, Croydon CR0 2AD. Rent of £1,450 is payable monthly to account number 43918264.",
+      "entities": [
+        [
+          "PERSON",
+          "Mr. Oliver Penhaligon"
+        ],
+        [
+          "PERSON",
+          "Ms. Priya Venkataraman"
+        ],
+        [
+          "ADDRESS",
+          "Flat 3, 27 Wellesley Road, Croydon CR0 2AD"
+        ],
+        [
+          "BANK_ACCOUNT",
+          "43918264"
+        ]
+      ]
+    },
+    {
+      "text": "Name: Rakesh Bhardwaj\nAadhaar: 4829 1736 5022\nPAN: BQRPB4721K\nMobile: 9811046632",
+      "entities": [
+        [
+          "PERSON",
+          "Rakesh Bhardwaj"
+        ],
+        [
+          "AADHAAR",
+          "4829 1736 5022"
+        ],
+        [
+          "PAN",
+          "BQRPB4721K"
+        ],
+        [
+          "PHONE",
+          "9811046632"
+        ]
+      ]
+    },
+    {
+      "text": "Claim #CLM-2026-088413\nPolicyholder: Denise R. Halloway\nSSN: 523-61-8840\nDOB 03/22/1979\nAddress: 1184 Larkspur Lane, Boise, ID 83706\nPhone (208) 555-0147\nLoss: rear-end collision, est. $3,870",
+      "entities": [
+        [
+          "PERSON",
+          "Denise R. Halloway"
+        ],
+        [
+          "SSN",
+          "523-61-8840"
+        ],
+        [
+          "DOB",
+          "03/22/1979"
+        ],
+        [
+          "ADDRESS",
+          "1184 Larkspur Lane, Boise, ID 83706"
+        ],
+        [
+          "PHONE",
+          "(208) 555-0147"
+        ]
+      ]
+    },
+    {
+      "text": "ADMISSION FORM - CLASS 1\nStudent name: Aarav Mehta\nDate of Birth: 09-11-2016\nFather's name: Sanjay Mehta\nMother's Aadhaar: 7365 0182 9430\nResidential address: B-402, Sunshine Heights, Sector 45, Gurugram, Haryana 122003\nContact: 98731 55420",
+      "entities": [
+        [
+          "PERSON",
+          "Aarav Mehta"
+        ],
+        [
+          "DOB",
+          "09-11-2016"
+        ],
+        [
+          "PERSON",
+          "Sanjay Mehta"
+        ],
+        [
+          "AADHAAR",
+          "7365 0182 9430"
+        ],
+        [
+          "ADDRESS",
+          "B-402, Sunshine Heights, Sector 45, Gurugram, Haryana 122003"
+        ],
+        [
+          "PHONE",
+          "98731 55420"
+        ]
+      ]
+    },
+    {
+      "text": "Hi team, please process the November salary for Kavya Iyer. Her bank details: A/c no. 50100234567812, IFSC HDFC0001234. UPI for reimbursements is kavya.iyer@okhdfcbank.\nThanks,\nRohit",
+      "entities": [
+        [
+          "PERSON",
+          "Kavya Iyer"
+        ],
+        [
+          "BANK_ACCOUNT",
+          "50100234567812"
+        ],
+        [
+          "IFSC",
+          "HDFC0001234"
+        ],
+        [
+          "UPI_ID",
+          "kavya.iyer@okhdfcbank"
+        ],
+        [
+          "PERSON",
+          "Rohit"
+        ]
+      ]
+    },
+    {
+      "text": "Agent: Can you confirm the card on file?\nCustomer: sure it's 4242 4242 4242 4242, exp 08/29\nAgent: and the one-time code we just texted you?\nCustomer: 482915",
+      "entities": [
+        [
+          "CARD",
+          "4242 4242 4242 4242"
+        ],
+        [
+          "OTP",
+          "482915"
+        ]
+      ]
+    },
+    {
+      "text": "2026-11-02T14:33:07Z INFO auth login ok user=m.fernandes@corpmail.io ip=103.21.58.194 mac=3C:52:82:A1:7F:0E latency=84ms",
+      "entities": [
+        [
+          "EMAIL",
+          "m.fernandes@corpmail.io"
+        ],
+        [
+          "IP_ADDRESS",
+          "103.21.58.194"
+        ],
+        [
+          "MAC_ADDRESS",
+          "3C:52:82:A1:7F:0E"
+        ]
+      ]
+    },
+    {
+      "text": "DATABASE_URL=postgres://app:Tr0ub4dor&3x@db.internal:5432/prod\nPAYMENT_API_KEY=pk9_Zq7XvL2mR8tN4wB6yC1dF3gH5jK0\nJWT_SECRET=f3a9c1e7b2d84a6f9e0c5b7a1d3e8f20\nPORT=8080\nLOG_LEVEL=debug",
+      "entities": [
+        [
+          "PASSWORD",
+          "Tr0ub4dor&3x"
+        ],
+        [
+          "SECRET",
+          "pk9_Zq7XvL2mR8tN4wB6yC1dF3gH5jK0"
+        ],
+        [
+          "SECRET",
+          "f3a9c1e7b2d84a6f9e0c5b7a1d3e8f20"
+        ]
+      ]
+    },
+    {
+      "text": "INSERT INTO customers (id, name, email, phone, pan) VALUES (1042, 'Meenakshi Sundaram', 'meena.sundaram77@gmail.com', '+91-94440-18273', 'CKLPS8834M');",
+      "entities": [
+        [
+          "PERSON",
+          "Meenakshi Sundaram"
+        ],
+        [
+          "EMAIL",
+          "meena.sundaram77@gmail.com"
+        ],
+        [
+          "PHONE",
+          "+91-94440-18273"
+        ],
+        [
+          "PAN",
+          "CKLPS8834M"
+        ]
+      ]
+    },
+    {
+      "text": "emp_id,full_name,dob,passport_no,email\nE2231,Farhan Qureshi,1988-05-17,Z4821937,farhan.q@desertlogistics.ae",
+      "entities": [
+        [
+          "PERSON",
+          "Farhan Qureshi"
+        ],
+        [
+          "DOB",
+          "1988-05-17"
+        ],
+        [
+          "PASSPORT",
+          "Z4821937"
+        ],
+        [
+          "EMAIL",
+          "farhan.q@desertlogistics.ae"
+        ]
+      ]
+    },
+    {
+      "text": "{\"user\":{\"name\":\"Lucía Fernández Ortega\",\"iban\":\"ES91 2100 0418 4502 0005 1332\",\"phone\":\"+34 612 48 93 07\",\"card\":\"5105105105105100\",\"plan\":\"premium\"}}",
+      "entities": [
+        [
+          "PERSON",
+          "Lucía Fernández Ortega"
+        ],
+        [
+          "IBAN",
+          "ES91 2100 0418 4502 0005 1332"
+        ],
+        [
+          "PHONE",
+          "+34 612 48 93 07"
+        ],
+        [
+          "CARD",
+          "5105105105105100"
+        ]
+      ]
+    },
+    {
+      "text": "[12/10/26, 9:41 PM] Neha: bro send me ur gpay\n[12/10/26, 9:42 PM] Vikram: vikram.s99@oksbi\n[12/10/26, 9:42 PM] Vikram: and my new number is 70214 88356 save it",
+      "entities": [
+        [
+          "PERSON",
+          "Neha"
+        ],
+        [
+          "PERSON",
+          "Vikram"
+        ],
+        [
+          "UPI_ID",
+          "vikram.s99@oksbi"
+        ],
+        [
+          "PHONE",
+          "70214 88356"
+        ]
+      ]
+    },
+    {
+      "text": "DISCHARGE SUMMARY\nPatient: Mrs. Lakshmi Narayanan, 67F\nUHID: 2026/MED/44871\nDOB: 02 Feb 1959\nAdmitted 03 Dec 2026 with NSTEMI; PCI to LAD done. Discharged on aspirin 75 mg, atorvastatin 40 mg.\nAttending: Dr. Arvind Rao\nEmergency contact: son Karthik, +91 99620 31478",
+      "entities": [
+        [
+          "PERSON",
+          "Mrs. Lakshmi Narayanan"
+        ],
+        [
+          "DOB",
+          "02 Feb 1959"
+        ],
+        [
+          "PERSON",
+          "Dr. Arvind Rao"
+        ],
+        [
+          "PERSON",
+          "Karthik"
+        ],
+        [
+          "PHONE",
+          "+91 99620 31478"
+        ]
+      ]
+    },
+    {
+      "text": "Dear HR, my passport number is N7731842 and I have moved to Villa 14, Street 23, Al Barsha 2, Dubai. Please update my visa file.\nRegards,\nMohammed Al Mansoori\nmob 050 418 2297",
+      "entities": [
+        [
+          "PASSPORT",
+          "N7731842"
+        ],
+        [
+          "ADDRESS",
+          "Villa 14, Street 23, Al Barsha 2, Dubai"
+        ],
+        [
+          "PERSON",
+          "Mohammed Al Mansoori"
+        ],
+        [
+          "PHONE",
+          "050 418 2297"
+        ]
+      ]
+    },
+    {
+      "text": "Rental form - Driver: Tyler Brennan-Okafor, CA DL# D4829317, expires 2029. Contact tbrennan.ok@outlook.com for pickup.",
+      "entities": [
+        [
+          "PERSON",
+          "Tyler Brennan-Okafor"
+        ],
+        [
+          "DRIVING_LICENSE",
+          "D4829317"
+        ],
+        [
+          "EMAIL",
+          "tbrennan.ok@outlook.com"
+        ]
+      ]
+    },
+    {
+      "text": "Challan details: Vehicle no. MH12 KX 4827, owner Suresh Patil, DL No. MH12 20190034871, fine Rs 1,000 for signal jump.",
+      "entities": [
+        [
+          "VEHICLE_REG",
+          "MH12 KX 4827"
+        ],
+        [
+          "PERSON",
+          "Suresh Patil"
+        ],
+        [
+          "DRIVING_LICENSE",
+          "MH12 20190034871"
+        ]
+      ]
+    },
+    {
+      "text": "Voter ID (EPIC): XKT4829173\nName: Shabana Begum\nPart No: 112, Serial No: 645",
+      "entities": [
+        [
+          "VOTER_ID",
+          "XKT4829173"
+        ],
+        [
+          "PERSON",
+          "Shabana Begum"
+        ]
+      ]
+    },
+    {
+      "text": "Bill to: Shree Ganesh Traders, GSTIN 27AAPFS4821K1Z3\nContact person: Mr. Dinesh Kulkarni, dinesh.k@sgtraders.in\nPayment terms: 45 days",
+      "entities": [
+        [
+          "GSTIN",
+          "27AAPFS4821K1Z3"
+        ],
+        [
+          "PERSON",
+          "Mr. Dinesh Kulkarni"
+        ],
+        [
+          "EMAIL",
+          "dinesh.k@sgtraders.in"
+        ]
+      ]
+    },
+    {
+      "text": "Your temporary password is Kx9#mPq2!vL and your verification code is 730164. Do not share these with anyone.",
+      "entities": [
+        [
+          "PASSWORD",
+          "Kx9#mPq2!vL"
+        ],
+        [
+          "OTP",
+          "730164"
+        ]
+      ]
+    },
+    {
+      "text": "Delivery pin dropped at 19.07283, 72.88261 - gate 2 near the temple. Call Ramesh on 98201 77463 when you reach.",
+      "entities": [
+        [
+          "COORD",
+          "19.07283, 72.88261"
+        ],
+        [
+          "PERSON",
+          "Ramesh"
+        ],
+        [
+          "PHONE",
+          "98201 77463"
+        ]
+      ]
+    },
+    {
+      "text": "Charlotte Ashworth-Reid\n42 Kingsmead Close, Harrogate HG1 4TP\n07700 900461 · c.ashworth.reid@gmail.com\nBorn 11 March 1990\n\nPROFILE\nChartered accountant with 9 years in audit.",
+      "entities": [
+        [
+          "PERSON",
+          "Charlotte Ashworth-Reid"
+        ],
+        [
+          "ADDRESS",
+          "42 Kingsmead Close, Harrogate HG1 4TP"
+        ],
+        [
+          "PHONE",
+          "07700 900461"
+        ],
+        [
+          "EMAIL",
+          "c.ashworth.reid@gmail.com"
+        ],
+        [
+          "DOB",
+          "11 March 1990"
+        ]
+      ]
+    },
+    {
+      "text": "Hi, I'm Nguyen Thi Thu Ha. My card 4000 0566 5566 5556 got declined twice on your site. Phone +84 912 345 678.",
+      "entities": [
+        [
+          "PERSON",
+          "Nguyen Thi Thu Ha"
+        ],
+        [
+          "CARD",
+          "4000 0566 5566 5556"
+        ],
+        [
+          "PHONE",
+          "+84 912 345 678"
+        ]
+      ]
+    },
+    {
+      "text": "Name: Tan Wei Ming\nAddress: Blk 512 Ang Mo Kio Ave 8, #09-214, Singapore 560512\nHP: +65 9123 4876",
+      "entities": [
+        [
+          "PERSON",
+          "Tan Wei Ming"
+        ],
+        [
+          "ADDRESS",
+          "Blk 512 Ang Mo Kio Ave 8, #09-214, Singapore 560512"
+        ],
+        [
+          "PHONE",
+          "+65 9123 4876"
+        ]
+      ]
+    },
+    {
+      "text": "Bitte überweisen Sie die Kaution an Jonas Weber, IBAN DE89 3704 0044 0532 0130 00, Verwendungszweck: Wohnung 3OG.",
+      "entities": [
+        [
+          "PERSON",
+          "Jonas Weber"
+        ],
+        [
+          "IBAN",
+          "DE89 3704 0044 0532 0130 00"
+        ]
+      ]
+    },
+    {
+      "text": "Salary transfer request: SA03 8000 0000 6080 1016 7519, beneficiary Faisal bin Khalid Al-Harbi.",
+      "entities": [
+        [
+          "IBAN",
+          "SA03 8000 0000 6080 1016 7519"
+        ],
+        [
+          "PERSON",
+          "Faisal bin Khalid Al-Harbi"
+        ]
+      ]
+    },
+    {
+      "text": "MY PAN IS aftpm5521q AND AADHAAR 529184736104 PLS VERIFY FAST",
+      "entities": [
+        [
+          "PAN",
+          "aftpm5521q"
+        ],
+        [
+          "AADHAAR",
+          "529184736104"
+        ]
+      ]
+    },
+    {
+      "text": "ssh deploy@10.42.7.18 -p 2222\npassword: winter2026!Deploy\nthen run ./restart.sh",
+      "entities": [
+        [
+          "IP_ADDRESS",
+          "10.42.7.18"
+        ],
+        [
+          "PASSWORD",
+          "winter2026!Deploy"
+        ]
+      ]
+    },
+    {
+      "text": "Blocked request from 2001:db8:85a3::8a2e:370:7334 at 03:14:22 UTC (rule 942100)",
+      "entities": [
+        [
+          "IP_ADDRESS",
+          "2001:db8:85a3::8a2e:370:7334"
+        ]
+      ]
+    },
+    {
+      "text": "[default]\naws_access_key_id = AKIAZ7Q4EXAMPLE3KD2\naws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYzEXAMPLEKEY\nregion = ap-south-1",
+      "entities": [
+        [
+          "SECRET",
+          "AKIAZ7Q4EXAMPLE3KD2"
+        ],
+        [
+          "SECRET",
+          "wJalrXUtnFEMI/K7MDENG/bPxRfiCYzEXAMPLEKEY"
+        ]
+      ]
+    },
+    {
+      "text": "curl -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3JfNDgyMSJ9.Qm9ndXNTaWduYXR1cmVGb3JUZXN0' https://api.example.com/v1/me",
+      "entities": [
+        [
+          "SECRET",
+          "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3JfNDgyMSJ9.Qm9ndXNTaWduYXR1cmVGb3JUZXN0"
+        ]
+      ]
+    },
+    {
+      "text": "sir my account number is 31847209915 SBI branch Kothrud, IFSC SBIN0004821, name Pooja Deshmukh. refund still not received!!",
+      "entities": [
+        [
+          "BANK_ACCOUNT",
+          "31847209915"
+        ],
+        [
+          "IFSC",
+          "SBIN0004821"
+        ],
+        [
+          "PERSON",
+          "Pooja Deshmukh"
+        ]
+      ]
+    },
+    {
+      "text": "For follow-up, reach Dr. Samuel Whitaker at 617-555-0193 or swhitaker@bostonortho.org.",
+      "entities": [
+        [
+          "PERSON",
+          "Dr. Samuel Whitaker"
+        ],
+        [
+          "PHONE",
+          "617-555-0193"
+        ],
+        [
+          "EMAIL",
+          "swhitaker@bostonortho.org"
+        ]
+      ]
+    },
+    {
+      "text": "Card: 6011 1111 1111 1117\nName on card: ELENA MARKOVIC\nBilling zip: 10115",
+      "entities": [
+        [
+          "CARD",
+          "6011 1111 1111 1117"
+        ],
+        [
+          "PERSON",
+          "ELENA MARKOVIC"
+        ]
+      ]
+    },
+    {
+      "text": "Traveller: Grace Liu, US passport 563924817, date of birth 1985-09-30, seat preference aisle.",
+      "entities": [
+        [
+          "PERSON",
+          "Grace Liu"
+        ],
+        [
+          "PASSPORT",
+          "563924817"
+        ],
+        [
+          "DOB",
+          "1985-09-30"
+        ]
+      ]
+    },
+    {
+      "text": "Rent agreement between Shri Harish Chandra Gupta, aged 58, residing at H.No. 1123, Sector 15-A, Faridabad 121007 (Landlord) and Smt. Rekha Joshi, Aadhaar 8620 3715 9482 (Tenant).",
+      "entities": [
+        [
+          "PERSON",
+          "Shri Harish Chandra Gupta"
+        ],
+        [
+          "ADDRESS",
+          "H.No. 1123, Sector 15-A, Faridabad 121007"
+        ],
+        [
+          "PERSON",
+          "Smt. Rekha Joshi"
+        ],
+        [
+          "AADHAAR",
+          "8620 3715 9482"
+        ]
+      ]
+    },
+    {
+      "text": "Router admin: admin / P@ssw0rd!2024\nWAN IP 49.36.112.75\nDevice MAC 00-1A-2B-3C-4D-5E",
+      "entities": [
+        [
+          "PASSWORD",
+          "P@ssw0rd!2024"
+        ],
+        [
+          "IP_ADDRESS",
+          "49.36.112.75"
+        ],
+        [
+          "MAC_ADDRESS",
+          "00-1A-2B-3C-4D-5E"
+        ]
+      ]
+    },
+    {
+      "text": "905172 is your one-time password for the transaction of INR 2,499 at AMAZON. Valid for 5 mins. Do not share.",
+      "entities": [
+        [
+          "OTP",
+          "905172"
+        ]
+      ]
+    },
+    {
+      "text": "Met vriendelijke groet,\nSanne de Vries\nKeizersgracht 214, 1016 DZ Amsterdam\n+31 6 4827 1193",
+      "entities": [
+        [
+          "PERSON",
+          "Sanne de Vries"
+        ],
+        [
+          "ADDRESS",
+          "Keizersgracht 214, 1016 DZ Amsterdam"
+        ],
+        [
+          "PHONE",
+          "+31 6 4827 1193"
+        ]
+      ]
+    },
+    {
+      "text": "Child: Mia Rodriguez, born 04/18/2019. Parent/guardian SSN: 412-73-9056. Allergies: peanuts.",
+      "entities": [
+        [
+          "PERSON",
+          "Mia Rodriguez"
+        ],
+        [
+          "DOB",
+          "04/18/2019"
+        ],
+        [
+          "SSN",
+          "412-73-9056"
+        ]
+      ]
+    },
+    {
+      "text": "Policy holder Mr. Abhishek Sinha, vehicle DL 3C AB 4521, claim for accident on 2 Dec. Nominee: Ritu Sinha, PAN DGHPS7710L.",
+      "entities": [
+        [
+          "PERSON",
+          "Mr. Abhishek Sinha"
+        ],
+        [
+          "VEHICLE_REG",
+          "DL 3C AB 4521"
+        ],
+        [
+          "PERSON",
+          "Ritu Sinha"
+        ],
+        [
+          "PAN",
+          "DGHPS7710L"
+        ]
+      ]
+    },
+    {
+      "text": "{\"event\":\"checkin\",\"user_email\":\"o.adeyemi@lagostech.ng\",\"loc\":\"6.45407,3.39467\",\"ip\":\"197.210.54.33\",\"ts\":1765872000}",
+      "entities": [
+        [
+          "EMAIL",
+          "o.adeyemi@lagostech.ng"
+        ],
+        [
+          "COORD",
+          "6.45407,3.39467"
+        ],
+        [
+          "IP_ADDRESS",
+          "197.210.54.33"
+        ]
+      ]
+    },
+    {
+      "text": "hey its arjun nair here, mail me at arjun.nair.dev@yahoo.co.in or ping 8970012346, pan is AJNPN6623R btw",
+      "entities": [
+        [
+          "PERSON",
+          "arjun nair"
+        ],
+        [
+          "EMAIL",
+          "arjun.nair.dev@yahoo.co.in"
+        ],
+        [
+          "PHONE",
+          "8970012346"
+        ],
+        [
+          "PAN",
+          "AJNPN6623R"
+        ]
+      ]
+    },
+    {
+      "text": "Customer: Siti Nurhaliza binti Ahmad, tel 012-487 3361, address No. 8, Jalan SS2/24, 47300 Petaling Jaya, Selangor",
+      "entities": [
+        [
+          "PERSON",
+          "Siti Nurhaliza binti Ahmad"
+        ],
+        [
+          "PHONE",
+          "012-487 3361"
+        ],
+        [
+          "ADDRESS",
+          "No. 8, Jalan SS2/24, 47300 Petaling Jaya, Selangor"
+        ]
+      ]
+    },
+    {
+      "text": "MONGO_URI=mongodb+srv://admin_ro:q7Vb2Lx9Wz@cluster0.ab12c.mongodb.net/shop?retryWrites=true",
+      "entities": [
+        [
+          "PASSWORD",
+          "q7Vb2Lx9Wz"
+        ]
+      ]
+    },
+    {
+      "text": "Team sync moved to Thursday 18 Dec 2026, 3:30 PM IST in Room 4B. Agenda: Q4 roadmap, v2.7.1 release notes.",
+      "entities": []
+    },
+    {
+      "text": "Invoice INV-2026-004817 dated 12/11/2026 - total ₹48,250.00 incl. 18% GST. Due in 30 days.",
+      "entities": []
+    },
+    {
+      "text": "Flight AI 2817 departs DEL 06:45, arrives BOM 08:55, gate 42, seat 14C.",
+      "entities": []
+    },
+    {
+      "text": "Our palette: primary #1A73E8, accent #F4B400, background #FAFAFA, text #202124.",
+      "entities": []
+    },
+    {
+      "text": "2026-12-01 10:15:42.381 WARN [pool-3-thread-7] c.g.s.CacheService - evicted 1284 entries in 312ms (heap 71%) request_id=7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "entities": []
+    },
+    {
+      "text": "AAPL closed at 248.13, MSFT at 512.40, INFY at 1,872.55; NIFTY 50 up 0.8% to 24,310.",
+      "entities": []
+    },
+    {
+      "text": "Call the front desk at extension 4417 or the IT helpdesk on ext. 2200.",
+      "entities": []
+    },
+    {
+      "text": "ISBN 978-0-13-468599-1, 3rd edition, 2018, 448 pages, price $54.99",
+      "entities": []
+    },
+    {
+      "text": "Tata Consultancy Services opened a new campus in Pune; Infosys expanded in Mysuru and Accenture in Hyderabad.",
+      "entities": []
+    },
+    {
+      "text": "npm WARN deprecated uuid@3.4.0; upgrade to uuid@9.0.1. Node v20.11.0, npm 10.2.4, kernel 5.15.0.1042.",
+      "entities": []
+    },
+    {
+      "text": "Order #4500238817 shipped via BlueDart AWB 77312048315 - expected delivery 19 Dec.",
+      "entities": []
+    },
+    {
+      "text": "SKU BX-2291-RED, qty 12 @ $18.50, warehouse bin C-14-03, batch 2026W48.",
+      "entities": []
+    },
+    {
+      "text": "Hotel booking: 2 nights at Taj Lands End, Mumbai, room 1207, check-in 14:00 on 22/12/2026, conf. no. HTL883012.",
+      "entities": []
+    },
+    {
+      "text": "SELECT region, SUM(revenue) FROM sales WHERE fiscal_year = 2026 GROUP BY region ORDER BY 2 DESC LIMIT 10;",
+      "entities": []
+    },
+    {
+      "text": "Docker image ghcr.io/acme/api:1.14.3 build #8821 passed in 4m 12s on runner ubuntu-24.04, coverage 87.4%.",
+      "entities": []
+    }
+  ]
+}

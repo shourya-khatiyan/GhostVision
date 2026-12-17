@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AskAI — demo chatbot</title>
+    <link rel="stylesheet" href="/src/chat.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section class="chat">
+        <header class="bar">
+          <span class="brand">AskAI</span>
+          <span class="tag">a stand-in for ChatGPT, used to demo REDACT Chat Shield</span>
+        </header>
+        <div class="msgs" id="msgs">
+          <div class="msg ai"><div class="bubble">Hi! Ask me anything, paste text, or attach a document or image. I am a demo assistant running on the local server.</div></div>
+        </div>
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="files" id="pending"></div>
+          <div class="row">
+            <button type="button" class="icon" id="attach" aria-label="Attach files" title="Attach files">+</button>
+            <input type="file" id="file" multiple hidden />
+            <div id="prompt" class="prompt" contenteditable="true" role="textbox" aria-label="Message AskAI" data-placeholder="Message AskAI…"></div>
+            <button type="submit" class="send" id="send" aria-label="Send message">Send</button>
+          </div>
+          <div class="hint">Enter to send, Shift+Enter for a new line. Drop files anywhere in the chat.</div>
+        </form>
+      </section>
+
+      <aside class="log" data-gv-no-restore>
+        <div class="log-h">
+          <div>
+            <h2>What the AI provider received</h2>
+            <p>This is the provider's own server log. With Chat Shield on it should hold only placeholders and redacted files.</p>
+          </div>
+          <button class="ghost" id="clear">Clear</button>
+        </div>
+        <div id="log"></div>
+      </aside>
+    </div>
+    <script type="module" src="/src/chat.js"></script>
+  </body>
+</html>

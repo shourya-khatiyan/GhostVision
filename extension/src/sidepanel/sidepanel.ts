@@ -49,7 +49,7 @@ async function checkConn(url: string) {
     clearTimeout(t);
     const body = await res.json();
     connEl.classList.add("on");
-    connText.textContent = body?.nim_configured ? "NIM ready" : "offline model";
+    connText.textContent = body?.nim_configured && !body?.nim_last_error ? "NIM ready" : "offline planner";
   } catch {
     connEl.classList.add("off");
     connText.textContent = "no server";
@@ -233,13 +233,14 @@ cloudClear.addEventListener("click", async () => {
 
 // ---------- agent loop ----------
 
-const MAX_STEPS = 6;
+const MAX_STEPS = 24;
 let currentTask = "";
 
 /** friendly page name from a url */
 function pageName(url: string): string {
   if (/personnel/.test(url)) return "Personnel";
   if (/reports/.test(url)) return "Reports";
+  if (/queue/.test(url)) return "Anomalies";
   return "Overview";
 }
 
@@ -303,6 +304,15 @@ function postSummary(summary: string, pageCount: number, redacted: number, leake
   addMsg("bot", `<b>${esc(head)}</b><br><span class="sub ${firewallEnabled ? "" : "warn"}">${esc(privacy)}</span>`);
 }
 
+/** send one finished-run record (counts and timings only) to the dashboard store */
+function reportRun(run: Record<string, unknown>) {
+  fetch(`${serverUrl()}/analytics/run`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(run),
+  }).catch(() => {});
+}
+
 /** run the multi-step loop until the server says done or the step cap is hit */
 async function runLoop(firstRunId: string) {
   setBusy(true);
@@ -313,6 +323,12 @@ async function runLoop(firstRunId: string) {
   // per-page counts so multiple steps on one page don't double-count
   const pageRedacted = new Map<string, number>();
   const pageLeaked = new Map<string, number>();
+  const pagePii = new Map<string, number>();
+  let allowed = 0;
+  let e2e = 0;
+  let backend = "none";
+  let finished = false;
+  let showedPlan = false;
 
   const sum = (m: Map<string, number>) => [...m.values()].reduce((a, b) => a + b, 0);
 
@@ -336,6 +352,14 @@ async function runLoop(firstRunId: string) {
       const page = pageName(res.url);
       pageRedacted.set(page, res.metrics.redactedCount);
       pageLeaked.set(page, res.leaked);
+      pagePii.set(page, res.metrics.piiDetected);
+      allowed += res.metrics.allowedCount;
+      e2e += res.metrics.endToEndMs;
+      if (res.metrics.visionBackend !== "none") backend = res.metrics.visionBackend;
+      if (!showedPlan && res.plan && res.plan.length > 1) {
+        showedPlan = true;
+        addMsg("note", `Plan: ${res.plan.map((p, i) => `${i + 1}. ${esc(p)}`).join(" &nbsp;·&nbsp; ")}`);
+      }
       if (res.summary) lastSummary = res.summary;
 
       renderMetrics(res.metrics);
@@ -347,17 +371,34 @@ async function runLoop(firstRunId: string) {
       updateCount(w, firewallEnabled ? totalRedacted : totalLeaked, pageRedacted.size, !firewallEnabled);
 
       addStep(w, res.reply || `${res.action.type} action`);
+      if (res.metrics.injections) addStep(w, `Read shield: ${res.metrics.injections} hidden or injected instruction${res.metrics.injections > 1 ? "s" : ""} on this page kept from the AI`);
+      if (res.blocked) addStep(w, `Blocked: ${res.blocked}`);
       if (res.leaked > 0 && mx.hidden) mxAlert.hidden = false;
 
-      history.push({ url: res.url, action: res.action.type, reason: res.action.reason });
+      history.push({ url: res.url, action: res.action.type, reason: res.blocked ? `refused by user policy (${res.blocked})` : res.action.reason });
       refreshCloud();
 
-      if (res.done) break;
+      if (res.done) {
+        finished = true;
+        break;
+      }
       if (res.navigated) addStep(w, `Navigated to ${page} — scanning for sensitive data`);
       step++;
     }
-    finishWorking(w, "Done", true);
+    finishWorking(w, finished ? "Done" : "Stopped at step limit", finished);
     postSummary(lastSummary, pageRedacted.size, sum(pageRedacted), sum(pageLeaked), history.length);
+    reportRun({
+      task: currentTask,
+      mode: firewallEnabled ? "on" : "off",
+      steps: history.length,
+      done: finished,
+      e2e_ms: e2e,
+      pii_detected: sum(pagePii),
+      redacted: sum(pageRedacted),
+      allowed,
+      leaked: sum(pageLeaked),
+      backend,
+    });
   } finally {
     setBusy(false);
   }

@@ -67,7 +67,7 @@ const report = {
   leaks,
 };
 
-console.log("\n=== GhostVision offline eval (metrics 2 & 3) ===\n");
+console.log("\n=== REDACT offline eval (metrics 2 & 3) ===\n");
 console.log(`task: ${report.task}`);
 console.log(`elements: ${report.totalElements}  sensitive: ${report.sensitiveElements}\n`);
 console.log("PII detection   ->", report.piiDetection);

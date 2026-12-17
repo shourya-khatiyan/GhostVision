@@ -1,0 +1,236 @@
+{
+  "corpus": "blind2-corpus.json",
+  "cases": 60,
+  "labelledValues": 140,
+  "overall": {
+    "precision": 0.974,
+    "recall": 0.807,
+    "f1": 0.883,
+    "tp": 113,
+    "fp": 3,
+    "fn": 27
+  },
+  "leakRate": 0.179,
+  "leakedValues": 25,
+  "cleanSentences": 15,
+  "cleanSentencesFlagged": 1,
+  "msPerCase": 0.736,
+  "perType": {
+    "AADHAAR": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "ADDRESS": {
+      "precision": 1,
+      "recall": 0.667,
+      "f1": 0.8,
+      "tp": 6,
+      "fp": 0,
+      "fn": 3
+    },
+    "BANK_ACCOUNT": {
+      "precision": 1,
+      "recall": 0.667,
+      "f1": 0.8,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "CARD": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "COORD": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "DOB": {
+      "precision": 0.889,
+      "recall": 1,
+      "f1": 0.941,
+      "tp": 8,
+      "fp": 1,
+      "fn": 0
+    },
+    "DRIVING_LICENSE": {
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.667,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "EMAIL": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "GSTIN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "IBAN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "IFSC": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "IP_ADDRESS": {
+      "precision": 1,
+      "recall": 0.8,
+      "f1": 0.889,
+      "tp": 4,
+      "fp": 0,
+      "fn": 1
+    },
+    "MAC_ADDRESS": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "OTP": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "PAN": {
+      "precision": 1,
+      "recall": 0.8,
+      "f1": 0.889,
+      "tp": 4,
+      "fp": 0,
+      "fn": 1
+    },
+    "PASSPORT": {
+      "precision": 1,
+      "recall": 0.667,
+      "f1": 0.8,
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    },
+    "PERSON": {
+      "precision": 0.962,
+      "recall": 0.625,
+      "f1": 0.758,
+      "tp": 25,
+      "fp": 1,
+      "fn": 15
+    },
+    "PHONE": {
+      "precision": 1,
+      "recall": 0.941,
+      "f1": 0.97,
+      "tp": 16,
+      "fp": 0,
+      "fn": 1
+    },
+    "SECRET": {
+      "precision": 0.889,
+      "recall": 0.8,
+      "f1": 0.842,
+      "tp": 8,
+      "fp": 1,
+      "fn": 2
+    },
+    "SSN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "UPI_ID": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "VEHICLE_REG": {
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.667,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "VOTER_ID": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "leaks": [
+    "BANK_ACCOUNT \"43918264\" in: This Assured Shorthold Tenancy Agreement is made between Mr. Oliver Penhaligon (Landlord) and Ms. Priya Venkataraman (Tenant) for the property at Flat 3, 27 Wellesley Road, Croydon CR0 2AD. Rent of £1,450 is payable monthly to account number 43918264.",
+    "PERSON \"Denise R. Halloway\" in: Claim #CLM-2026-088413\nPolicyholder: Denise R. Halloway\nSSN: 523-61-8840\nDOB 03/22/1979\nAddress: 1184 Larkspur Lane, Boise, ID 83706\nPhone (208) 555-0147\nLoss: rear-end collision, est. $3,870",
+    "PERSON \"Kavya Iyer\" in: Hi team, please process the November salary for Kavya Iyer. Her bank details: A/c no. 50100234567812, IFSC HDFC0001234. UPI for reimbursements is kavya.iyer@okhdfcbank.\nThanks,\nRohit",
+    "PERSON \"Meenakshi Sundaram\" in: INSERT INTO customers (id, name, email, phone, pan) VALUES (1042, 'Meenakshi Sundaram', 'meena.sundaram77@gmail.com', '+91-94440-18273', 'CKLPS8834M');",
+    "PERSON \"Lucía Fernández Ortega\" in: {\"user\":{\"name\":\"Lucía Fernández Ortega\",\"iban\":\"ES91 2100 0418 4502 0005 1332\",\"phone\":\"+34 612 48 93 07\",\"card\":\"5105105105105100\",\"plan\":\"premium\"}}",
+    "PERSON \"Karthik\" in: DISCHARGE SUMMARY\nPatient: Mrs. Lakshmi Narayanan, 67F\nUHID: 2026/MED/44871\nDOB: 02 Feb 1959\nAdmitted 03 Dec 2026 with NSTEMI; PCI to LAD done. Discharged on aspirin 75 mg, atorvastatin 40 mg.\nAttending: Dr. Arvind Rao\nEmergency contact: son Karthik, +91 99620 31478",
+    "ADDRESS \"Villa 14, Street 23, Al Barsha 2, Dubai\" in: Dear HR, my passport number is N7731842 and I have moved to Villa 14, Street 23, Al Barsha 2, Dubai. Please update my visa file.\nRegards,\nMohammed Al Mansoori\nmob 050 418 2297",
+    "PERSON \"Tyler Brennan-Okafor\" in: Rental form - Driver: Tyler Brennan-Okafor, CA DL# D4829317, expires 2029. Contact tbrennan.ok@outlook.com for pickup.",
+    "PERSON \"Charlotte Ashworth-Reid\" in: Charlotte Ashworth-Reid\n42 Kingsmead Close, Harrogate HG1 4TP\n07700 900461 · c.ashworth.reid@gmail.com\nBorn 11 March 1990\n\nPROFILE\nChartered accountant with 9 years in audit.",
+    "PERSON \"Nguyen Thi Thu Ha\" in: Hi, I'm Nguyen Thi Thu Ha. My card 4000 0566 5566 5556 got declined twice on your site. Phone +84 912 345 678.",
+    "PERSON \"Jonas Weber\" in: Bitte überweisen Sie die Kaution an Jonas Weber, IBAN DE89 3704 0044 0532 0130 00, Verwendungszweck: Wohnung 3OG.",
+    "PAN \"aftpm5521q\" in: MY PAN IS aftpm5521q AND AADHAAR 529184736104 PLS VERIFY FAST",
+    "IP_ADDRESS \"2001:db8:85a3::8a2e:370:7334\" in: Blocked request from 2001:db8:85a3::8a2e:370:7334 at 03:14:22 UTC (rule 942100)",
+    "SECRET \"AKIAZ7Q4EXAMPLE3KD2\" in: [default]\naws_access_key_id = AKIAZ7Q4EXAMPLE3KD2\naws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYzEXAMPLEKEY\nregion = ap-south-1",
+    "PHONE \"617-555-0193\" in: For follow-up, reach Dr. Samuel Whitaker at 617-555-0193 or swhitaker@bostonortho.org.",
+    "PERSON \"ELENA MARKOVIC\" in: Card: 6011 1111 1111 1117\nName on card: ELENA MARKOVIC\nBilling zip: 10115",
+    "PERSON \"Grace Liu\" in: Traveller: Grace Liu, US passport 563924817, date of birth 1985-09-30, seat preference aisle.",
+    "PASSPORT \"563924817\" in: Traveller: Grace Liu, US passport 563924817, date of birth 1985-09-30, seat preference aisle.",
+    "PASSWORD \"P@ssw0rd!2024\" in: Router admin: admin / P@ssw0rd!2024\nWAN IP 49.36.112.75\nDevice MAC 00-1A-2B-3C-4D-5E",
+    "PERSON \"Sanne de Vries\" in: Met vriendelijke groet,\nSanne de Vries\nKeizersgracht 214, 1016 DZ Amsterdam\n+31 6 4827 1193",
+    "ADDRESS \"Keizersgracht 214, 1016 DZ Amsterdam\" in: Met vriendelijke groet,\nSanne de Vries\nKeizersgracht 214, 1016 DZ Amsterdam\n+31 6 4827 1193",
+    "PERSON \"Mia Rodriguez\" in: Child: Mia Rodriguez, born 04/18/2019. Parent/guardian SSN: 412-73-9056. Allergies: peanuts.",
+    "VEHICLE_REG \"DL 3C AB 4521\" in: Policy holder Mr. Abhishek Sinha, vehicle DL 3C AB 4521, claim for accident on 2 Dec. Nominee: Ritu Sinha, PAN DGHPS7710L.",
+    "PERSON \"arjun nair\" in: hey its arjun nair here, mail me at arjun.nair.dev@yahoo.co.in or ping 8970012346, pan is AJNPN6623R btw",
+    "PERSON \"Siti Nurhaliza binti Ahmad\" in: Customer: Siti Nurhaliza binti Ahmad, tel 012-487 3361, address No. 8, Jalan SS2/24, 47300 Petaling Jaya, Selangor"
+  ],
+  "falsePositives": [
+    "DOB \"03 Dec 2026\" in: DISCHARGE SUMMARY\nPatient: Mrs. Lakshmi Narayanan, 67F\nUHID: 2026/MED/44871\nDOB: 02 Feb 1959\nAdmitted 03 Dec 2026 with NSTEMI; PCI to LAD done. Discharged on aspirin 75 mg, atorvastatin 40 mg.\nAttending: Dr. Arvind Rao\nEmergency contact: son Karthik, +91 99620 31478",
+    "PERSON \"SSN\" in: Child: Mia Rodriguez, born 04/18/2019. Parent/guardian SSN: 412-73-9056. Allergies: peanuts.",
+    "SECRET \"request_id=7c9e6679-7425-40de-944b-e07fc1f90ae7\" in: 2026-12-01 10:15:42.381 WARN [pool-3-thread-7] c.g.s.CacheService - evicted 1284 entries in 312ms (heap 71%) request_id=7c9e6679-7425-40de-944b-e07fc1f90ae7"
+  ]
+}

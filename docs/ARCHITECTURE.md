@@ -1,6 +1,6 @@
 # Architecture
 
-GhostVision splits work between the **device** (perception + privacy decision +
+REDACT splits work between the **device** (perception + privacy decision +
 execution) and the **server** (reasoning only). The server never receives raw
 screenshots or real PII.
 
@@ -81,14 +81,17 @@ off-firewall payloads expose real values. `POST /cloud/clear` resets it.
 
 ## Privacy engine
 
+> Since v0.2 the engine is the shared package `packages/core` (see "v0.2: one engine,
+> three surfaces" below). `extension/src/privacy/*` are thin adapters over it.
+
 1. **Fast path** - DOM field semantics (`type=password`, `autocomplete=cc-number`)
-   + regex/NER (`privacy/patterns.ts`).
+   become whole-field hints; text goes through the core recognizers (span level).
 2. **Slow path** - WebGPU vision detector localizes text/image regions; OCR reads
    text baked into images/canvas the DOM cannot see.
 3. **Policy** (`privacy/policy.ts`) - each detected type maps to `never` /
    `conditional` / `allow`; `conditional` fields unlock only when the task needs
    them (minimum necessary disclosure). Fail-safe: uncertain -> redact.
-4. **Semantic masking** (`privacy/mask.ts`) - stable placeholders + on-device
+4. **Semantic masking** (core `Vault`) - stable placeholders + on-device
    mapping table. The mapping never leaves the device.
 
 ## Fail-safe guarantees
@@ -99,3 +102,78 @@ off-firewall payloads expose real values. `POST /cloud/clear` resets it.
   content script (`resolvePlaceholders`).
 - Background verifies `sensitiveTransmitted === 0` by scanning the outgoing
   payload for any mapped real value before it is sent.
+- Read shield (`privacy/shield.ts`): elements marked `camouflaged` by `extractDom`
+  or matching `looksLikeInjection` are dropped in `buildStep` before the privacy
+  engine runs, in both firewall modes; the count is `metrics.injections`.
+- Outbound allowlist: `prepareTask` stores the task's origin in
+  `chrome.storage.session.agentOrigin`; the options page stores
+  `chrome.storage.local.agentAllowedOrigins`. `content.ts` refuses a click whose link
+  or form destination is outside these origins and returns `blocked: ...`, which the
+  step result carries to the side panel and the planner history.
+- Gateway local mode (`services/gateway`): `GATEWAY_LOCAL_URL` + `GATEWAY_ROUTE=local`
+  or header `x-redact-route: local` -> chat goes to the local server, masked; local
+  unreachable or unset -> 503, no cloud fallback; audit entry has `target`.
+
+## Queue planner and analytics
+
+**Planner** (`server/app/planner.py`). The offline planner splits a task into clauses
+(`ack`, `escalate`, `assign`, `answer`), each with an optional severity filter. On every step it
+reads the sanitized page (row cells are found by selector ids such as `#sev-r1`, `#st-r1`,
+`#owner-r1`) and returns the first row that still needs work. It keeps no memory between steps,
+so a failed click is simply retried and finished rows are skipped. `assign` picks the engineer
+from the on-page roster by subsystem and sends the roster **placeholder** as the value; the
+executor resolves it to the real name on device and matches the dropdown option.
+`ActResponse.plan` carries the parsed sub-goals so the side panel can show them.
+
+**Analytics** (`server/app/analytics.py`, sqlite at `server/data/analytics.db`, ignored by git).
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /analytics/run` | side panel reports one finished run: task, mode, steps, time, redacted, leaked |
+| `GET /analytics/summary` | totals, per-day series, redaction types, p50/p95 latency, planner and action split, recent runs |
+| `POST /analytics/clear` | wipe history |
+
+Server calls are also logged (mode, step, planner, latency, placeholder *types*). No page text is stored.
+
+**NIM health.** On a 401/403/404/410 the server stops calling NIM for 5 minutes and falls back to the
+offline planner; the last error is shown in `GET /health` as `nim_last_error`.
+
+## v0.2: one engine, three surfaces
+
+```mermaid
+flowchart TB
+  core["packages/core<br/>recognizers → resolve → policy → vault"]
+  files["packages/files<br/>PDF · Office · images (OCR) · text"]
+  core --> files
+  core --> agent["extension: Agent Firewall<br/>privacy/engine.ts adapter"]
+  core --> shield["extension: Chat Shield<br/>chatshield/*.ts (content script)"]
+  files --> off["extension: offscreen.ts<br/>file service + OCR + vision"]
+  shield -- "REDACT_FILE via background" --> off
+  core --> gw["services/gateway<br/>OpenAI-compatible proxy"]
+  core --> web["landing: playground + agent demo"]
+  files --> web
+```
+
+**Engine API** (`@redact/core`): `analyze(text)` → findings with type, span, score and
+reason; `decide(finding, {profile, task, overrides})` → `redact | partial | generalize | allow`;
+`redactText(text, opts)` → safe text + replacements; `redactFields(fields)` for page fields with
+html hints; `Vault` → stable placeholders, `rehydrate(reply)`, `toJSON()/from()` for session storage.
+Recognizers are small `{ id, pack, recognize(text) }` objects; a pack (e.g. `domain-isro`) adds an
+organisation's own identifiers without touching the engine.
+
+**Chat Shield flow.** Capture-phase listeners on `keydown`/`pointerdown`/`click` (send), `paste`,
+`input`/`change` (file inputs) and `drop` run before the site's handlers. Text is masked in place;
+files go content script → background → offscreen document (DOM, canvas, pdf.js, tesseract,
+vision) and come back as safe `File` objects re-dispatched to the site. A `MutationObserver`
+finds replies that contain this shield's placeholders and shows them, restored, **only inside the
+shield's closed shadow root**: real values are never written into the host page (its scripts
+could read them, or plant placeholders to probe the vault). Restoration is brackets-only and
+skips credentials.
+The offscreen document shims `requestAnimationFrame` (it never paints, and pdf.js waits on it) and
+every file job has a 60 s timeout that fails closed.
+
+**Gateway flow.** Mask every message with one per-request vault → prepend a system note explaining
+placeholders → call the upstream LLM → rehydrate the reply → return; `stream: true` is answered as
+one SSE chunk. The audit log keeps counts per type, never values.
+
+Full plain-language guide: [GUIDE.md](GUIDE.md).

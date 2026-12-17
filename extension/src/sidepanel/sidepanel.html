@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GhostVision</title>
+    <title>REDACT</title>
     <link rel="stylesheet" href="sidepanel.css" />
   </head>
   <body>
@@ -15,7 +15,7 @@
           <path d="M7 11c1.6-2.4 8.4-2.4 10 0-1.6 2.4-8.4 2.4-10 0Z" />
         </svg>
       </span>
-      <div class="name">GhostVision</div>
+      <div class="name">REDACT</div>
       <div class="hd-actions">
         <button class="fw-btn on" id="fw-toggle" role="switch" aria-checked="true" title="Toggle the privacy firewall">
           <span class="fw-dot"></span><span class="fw-txt" id="fw-txt">Firewall on</span>
@@ -46,6 +46,8 @@
       <div class="presets">
         <button class="chip" data-task="Escalate the open anomaly and file its report">Escalate + file report</button>
         <button class="chip" data-task="Notify the on-call GNC engineer about the telemetry drift and file the report">Notify GNC engineer</button>
+        <button class="chip" data-task="Acknowledge all low and medium anomalies, escalate every critical one, then assign owners">Triage the whole queue</button>
+        <button class="chip" data-task="How many critical anomalies are open?">Ask: critical count</button>
         <button class="chip" data-task="Acknowledge the anomaly, check the badge holder's clearance, and file the report">Acknowledge + attach badge</button>
       </div>
       <div class="composer-row">

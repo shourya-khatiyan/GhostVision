@@ -1,36 +1,26 @@
-// the privacy engine: fuses DOM semantics + regex/NER, applies the task-aware
-// policy, and produces the sanitized (masked) view plus a local mapping table.
+// the agent's privacy engine: an adapter from perceived page elements to the shared
+// @redact/core engine. values are masked at the span level ("Owner: <PERSON_1>"),
+// html semantics act as whole-field hints, and the task decides which conditional
+// types are released (minimum necessary disclosure).
 
-import type {
-  Classification,
-  PerceivedElement,
-  SanitizedContext,
-} from "../types";
-import { detectPII, type PatternHit } from "./patterns";
-import { decide } from "./policy";
-import { Masker } from "./mask";
+import { info, redactFields, type FieldInput } from "@redact/core";
+import type { Classification, PerceivedElement, SanitizedContext, Sensitivity } from "../types";
 
-// below this confidence a suspected-PII value is redacted anyway (fail-safe).
-const CONFIDENCE_MIN = 0.5;
-
-/** high-confidence PII type implied by DOM field semantics */
-function domHint(el: PerceivedElement): PatternHit | null {
-  if (el.inputType === "password") return { type: "SECRET", confidence: 0.99 };
+/** a whole-field type implied by html semantics, e.g. a password input */
+function domHint(el: PerceivedElement): { type: string; score: number } | null {
+  if (el.inputType === "password") return { type: "SECRET", score: 0.99 };
   const ac = (el.autocomplete || "").toLowerCase();
-  if (ac === "one-time-code") return { type: "OTP", confidence: 0.99 };
-  if (ac === "cc-number") return { type: "CARD", confidence: 0.99 };
-  if (ac === "email") return { type: "EMAIL", confidence: 0.95 };
-  if (ac === "name") return { type: "PERSON", confidence: 0.9 };
-  if (el.inputType === "email") return { type: "EMAIL", confidence: 0.9 };
-  // opaque image/canvas with no OCR text yet: fail-safe treat as image PII
-  // (badge/screenshot text is invisible to the DOM — never allow raw)
-  if (el.isOpaque && !(el.text || "").trim()) {
-    return { type: "IMAGE_PII", confidence: 0.95 };
-  }
-  // sandbox ground-truth never-label on an opaque region (even before OCR)
-  if (el.isOpaque && el.gtSensitivity === "never") {
-    return { type: el.gtType || "IMAGE_PII", confidence: 0.99 };
-  }
+  if (ac === "one-time-code") return { type: "OTP", score: 0.99 };
+  if (ac.startsWith("cc-number")) return { type: "CARD", score: 0.99 };
+  if (ac === "email" || el.inputType === "email") return el.text ? { type: "EMAIL", score: 0.95 } : null;
+  if (ac === "name" || ac === "given-name" || ac === "family-name") return el.text ? { type: "PERSON", score: 0.9 } : null;
+  if (ac === "tel" || el.inputType === "tel") return el.text ? { type: "PHONE", score: 0.9 } : null;
+  if (ac === "street-address" || ac.startsWith("address-line")) return el.text ? { type: "ADDRESS", score: 0.9 } : null;
+  if (ac === "bday") return el.text ? { type: "DOB", score: 0.9 } : null;
+  // an image whose text could not be read: fail-safe, never send it as allowed
+  if (el.isOpaque && !(el.text || "").trim()) return { type: "IMAGE_PII", score: 0.95 };
+  // sandbox ground truth on an opaque region (before OCR has run)
+  if (el.isOpaque && el.gtSensitivity === "never" && !(el.text || "").trim()) return { type: el.gtType || "IMAGE_PII", score: 0.99 };
   return null;
 }
 
@@ -54,7 +44,7 @@ export interface EngineResult {
 }
 
 /**
- * run the full privacy pipeline over perceived elements for a given task.
+ * run the privacy pipeline over perceived elements for a task.
  * returns the sanitized context (safe to transmit) and the on-device mapping.
  */
 export function runPrivacyEngine(
@@ -63,90 +53,41 @@ export function runPrivacyEngine(
   url: string,
   viewport: { width: number; height: number }
 ): EngineResult {
-  const masker = new Masker();
+  const inputs: FieldInput[] = elements.map((el) => ({ id: el.id, text: el.text || "", hint: domHint(el) }));
+  const { fields, vault } = redactFields(inputs, { profile: "task", task, tokenStyle: "angle" });
+
   const classifications: Classification[] = [];
   const redactedIds: string[] = [];
   const allowedIds: string[] = [];
+  const sanitizedElements: SanitizedContext["elements"] = [];
   let piiDetected = 0;
 
-  const sanitizedElements: SanitizedContext["elements"] = [];
-
-  for (const el of elements) {
-    const text = el.text || "";
-    const hit = domHint(el) || detectPII(text);
-
-    let maskedText = text;
-    let decision: "redact" | "allow" = "allow";
-    let placeholder: string | undefined;
-    let piiType: string | null = null;
-    let confidence = 0;
-
-    if (hit) {
-      piiDetected++;
-      piiType = hit.type;
-      confidence = hit.confidence;
-      const pol = decide(hit.type, task);
-
-      // fail-safe: redact if policy says so, or if we are unsure it is safe.
-      const mustRedact =
-        pol.decision === "redact" ||
-        (pol.sensitivity !== "allow" && confidence < CONFIDENCE_MIN);
-
-      if (mustRedact) {
-        decision = "redact";
-        // for opaque/whole-field values we mask the entire text
-        const matched = el.isOpaque || !text ? text || hit.type : text;
-        maskedText = masker.maskText(text || matched, matched, hit.type);
-        placeholder = maskedText;
-        redactedIds.push(el.id);
-      } else {
-        decision = "allow";
-        allowedIds.push(el.id);
-      }
-    } else {
-      allowedIds.push(el.id);
-    }
-
+  elements.forEach((el, i) => {
+    const f = fields[i];
+    const p = f.primary;
+    if (p) piiDetected++;
+    const redacted = f.replacements.length > 0;
+    (redacted ? redactedIds : allowedIds).push(el.id);
     classifications.push({
       elementId: el.id,
-      piiType,
-      sensitivity: hit ? decide(hit.type, task).sensitivity : "allow",
-      confidence,
-      decision,
-      placeholder,
-      matchedText: text,
+      piiType: p?.type ?? null,
+      sensitivity: (p ? info(p.type).tier : "allow") as Sensitivity,
+      confidence: p?.score ?? 0,
+      decision: redacted ? "redact" : "allow",
+      placeholder: redacted ? f.replacements.map((r) => r.replacement).join(" ") : undefined,
+      matchedText: el.text || "",
     });
-
-    // only include meaningful elements in the transmitted context
-    if (maskedText.trim() || roleFor(el) !== "text") {
-      sanitizedElements.push({
-        id: el.id,
-        text: maskedText,
-        rect: el.rect,
-        tag: el.tag,
-        selector: el.selector,
-        role: roleFor(el),
-      });
+    if (f.text.trim() || roleFor(el) !== "text") {
+      sanitizedElements.push({ id: el.id, text: f.text, rect: el.rect, tag: el.tag, selector: el.selector, role: roleFor(el) });
     }
-  }
-
-  const sanitized: SanitizedContext = {
-    task,
-    url,
-    viewport,
-    elements: sanitizedElements,
-  };
+  });
 
   return {
-    sanitized,
+    sanitized: { task, url, viewport, elements: sanitizedElements },
     classifications,
-    mapping: masker.getMapping(),
+    mapping: vault.mapping(),
     redactedIds,
     allowedIds,
-    counts: {
-      piiDetected,
-      redacted: redactedIds.length,
-      allowed: allowedIds.length,
-    },
+    counts: { piiDetected, redacted: redactedIds.length, allowed: allowedIds.length },
   };
 }

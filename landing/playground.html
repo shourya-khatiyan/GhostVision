@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REDACT — Playground</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M4 30V14a12 12 0 0 1 24 0v16z%27 fill=%27%2315181d%27/%3E%3Crect x=%278%27 y=%2714%27 width=%2716%27 height=%275%27 fill=%27%23f3efe6%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/story.css" />
+    <link rel="stylesheet" href="/src/playground.css" />
+  </head>
+  <body class="pg">
+    <header class="top">
+      <a class="logo" href="/" aria-label="REDACT home"><span class="logo-mark" aria-hidden="true"></span>REDACT</a>
+      <nav aria-label="Pages">
+        <a href="/">Story</a>
+        <a href="/demo.html">Agent demo</a>
+        <a href="/dashboard.html">Dashboard</a>
+        <span id="sound-slot"></span>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 1. intro -->
+      <section class="room intro" data-theme="paper" aria-labelledby="h-intro">
+        <h1 id="h-intro">Try REDACT.</h1>
+        <p class="sub">Nothing leaves this tab.</p>
+        <nav class="jump" aria-label="Sections">
+          <a href="#chat"><b>1</b> Chat</a>
+          <a href="#docs"><b>2</b> Files</a>
+          <a href="#vault"><b>3</b> Vault</a>
+          <a href="#receipt"><b>4</b> What the AI got</a>
+        </nav>
+      </section>
+
+      <!-- 2. chat, chatgpt style -->
+      <section class="room chat" id="chat" data-theme="chat" aria-labelledby="h-chat">
+        <div class="chat-shell">
+          <div class="chat-log" id="log" aria-live="polite">
+            <h2 id="h-chat" class="hello">What can I help with?</h2>
+            <div class="starters" id="starters">
+              <button data-p="Draft a complaint to my bank. I'm Priya Sharma, card 5500 0000 0000 0004 was charged twice. Call me on 98765 43210 or priya.sharma@gmail.com.">Bank complaint</button>
+              <button data-p="Why does my app crash? DATABASE_URL=postgres://admin:Winter2026!@10.0.4.12:5432/prod and OPENAI_API_KEY=sk-proj-9fKx2mQ7vB4nL8tR1cZ6yH3wD5jP0sA">Fix my config</button>
+              <button data-p="Write a welcome note for our new hire Arjun Mehta (arjun.mehta@infosys.com). His PAN is AKPPS7621Q and he lives at Address: Flat 302, Sai Residency, Baner Road, Pune 411045.">HR note</button>
+              <button data-p="मेरा नाम रमेश वर्मा है, खाता संख्या 31245678901, मोबाइल ९८७६५ ४३२१०। मेरे खाते से दो बार पैसे कट गए, बैंक को शिकायत लिखिए।">हिंदी शिकायत</button>
+            </div>
+          </div>
+          <form class="composer" id="composer" autocomplete="off">
+            <div class="attached" id="attached"></div>
+            <div class="composer-row">
+              <button type="button" class="plus" id="attach" aria-label="Attach a file">+</button>
+              <input type="file" id="file" multiple hidden />
+              <textarea id="prompt" rows="1" placeholder="Ask anything" aria-label="Message"></textarea>
+              <button type="submit" class="send" id="send" aria-label="Send">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="fine-chat">REDACT masks before sending. Replies here are made on this page.</p>
+        </div>
+      </section>
+
+      <!-- 3. documents lab -->
+      <section class="room docs" id="docs" data-theme="lab" aria-labelledby="h-docs">
+        <h2 id="h-docs" class="room-title">Drop a file.<br /><em class="safe">Watch it get blacked out.</em></h2>
+        <div class="lab">
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a file">
+            <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M24 32V10M15 19l9-9 9 9M8 34v6h32v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <b>Drop or click</b>
+            <span>PDF · Word · Excel · PowerPoint · image · text</span>
+            <input type="file" id="docfile" hidden />
+          </div>
+          <div class="samples" id="samples">
+            <button data-s="employee-record.pdf"><i class="ic pdf"></i>Record.pdf</button>
+            <button data-s="scanned-letter.pdf"><i class="ic scan"></i>Scan.pdf</button>
+            <button data-s="incident-report.docx"><i class="ic doc"></i>Report.docx</button>
+            <button data-s="id-card.png"><i class="ic img"></i>ID card.png</button>
+            <button data-s="support-chat.txt"><i class="ic txt"></i>Chat.txt</button>
+          </div>
+        </div>
+        <div class="viewer" id="viewer" hidden>
+          <div class="viewer-h"><b id="v-name"></b><span id="v-status"></span><a id="v-dl" class="btn small" download>Download safe copy</a></div>
+          <div class="ba" id="ba">
+            <div class="ba-layer" id="ba-before"></div>
+            <div class="ba-layer after" id="ba-after"></div>
+            <div class="ba-beam" id="ba-beam" aria-hidden="true"></div>
+            <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="Drag to compare original and safe copy" />
+            <span class="ba-tag l">original</span><span class="ba-tag r">what the AI gets</span>
+          </div>
+          <div class="found" id="v-found"></div>
+        </div>
+      </section>
+
+      <!-- 4. the vault -->
+      <section class="room vault" id="vault" data-theme="ink" aria-labelledby="h-vault">
+        <h2 id="h-vault" class="room-title">Your vault.<br /><em class="safe">Only on this device.</em></h2>
+        <div class="vault-grid">
+          <figure class="donut-wrap">
+            <svg viewBox="0 0 200 200" class="donut" id="donut" role="img" aria-label="Hidden values by type"></svg>
+            <figcaption><b id="v-total">0</b><span>hidden</span></figcaption>
+          </figure>
+          <div class="cards" id="cards"><p class="empty">Send a chat message or drop a file. Hidden values appear here.</p></div>
+        </div>
+        <button class="btn ghost-btn" id="forget">Forget everything</button>
+      </section>
+
+      <!-- 5. receipt -->
+      <section class="room receipt-room" id="receipt" data-theme="paper" aria-labelledby="h-receipt">
+        <h2 id="h-receipt" class="room-title">What the AI got.</h2>
+        <div class="receipt" id="receipt-paper">
+          <div class="r-head"><b>OUTGOING</b><span id="r-time"></span></div>
+          <div class="r-body" id="r-body"><p class="empty">Nothing sent yet.</p></div>
+          <div class="r-foot"><span>Real values sent</span><b class="stamp" id="r-stamp">0</b></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/playground.js"></script>
+  </body>
+</html>

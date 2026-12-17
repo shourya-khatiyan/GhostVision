@@ -1,0 +1,6 @@
+Customer: Hi, this is Priya Sharma. My card 5500 0000 0000 0004 was charged twice.
+Agent: Sorry about that. Can you confirm the registered mobile?
+Customer: 98765 43210. Also the OTP I got is 739201, is that related?
+Agent: Never share OTPs. Please send the refund to your UPI instead.
+Customer: Sure, it's priya.sharma@okhdfcbank. Account holder Priya Sharma, A/c no 001234567890, IFSC ICIC0000456.
+Customer: My DOB is 05/07/1994 if you need to verify.

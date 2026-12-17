@@ -1,0 +1,244 @@
+{
+  "corpus": "heldout-corpus.json",
+  "cases": 60,
+  "labelledValues": 114,
+  "overall": {
+    "precision": 0.925,
+    "recall": 0.868,
+    "f1": 0.896,
+    "tp": 99,
+    "fp": 8,
+    "fn": 15
+  },
+  "leakRate": 0.105,
+  "leakedValues": 12,
+  "cleanSentences": 15,
+  "cleanSentencesFlagged": 4,
+  "msPerCase": 0.419,
+  "perType": {
+    "AADHAAR": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "ADDRESS": {
+      "precision": 1,
+      "recall": 0.429,
+      "f1": 0.6,
+      "tp": 3,
+      "fp": 0,
+      "fn": 4
+    },
+    "AMOUNT": {
+      "precision": 0,
+      "recall": 1,
+      "f1": 0,
+      "tp": 0,
+      "fp": 6,
+      "fn": 0
+    },
+    "BANK_ACCOUNT": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "CARD": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "COORD": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "DOB": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "DRIVING_LICENSE": {
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.667,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "EMAIL": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "GSTIN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "IBAN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "IFSC": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "IP_ADDRESS": {
+      "precision": 0.8,
+      "recall": 1,
+      "f1": 0.889,
+      "tp": 4,
+      "fp": 1,
+      "fn": 0
+    },
+    "LAUNCH_DATE": {
+      "precision": 0,
+      "recall": 1,
+      "f1": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0
+    },
+    "MAC_ADDRESS": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "OTP": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "PAN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "PASSPORT": {
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.667,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    "PERSON": {
+      "precision": 1,
+      "recall": 0.806,
+      "f1": 0.893,
+      "tp": 25,
+      "fp": 0,
+      "fn": 6
+    },
+    "PHONE": {
+      "precision": 1,
+      "recall": 0.909,
+      "f1": 0.952,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1
+    },
+    "SECRET": {
+      "precision": 1,
+      "recall": 0.833,
+      "f1": 0.909,
+      "tp": 10,
+      "fp": 0,
+      "fn": 2
+    },
+    "SSN": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "UPI_ID": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    "VEHICLE_REG": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "VOTER_ID": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "leaks": [
+    "PERSON \"Jessica Moreno\" in: Hi, I'm filling out a W-4 for my new hire, Jessica Moreno, SSN 512-48-3307, DOB 09/17/1994. Her address is 1428 Elm Street, Apt 5B, Springfield, IL 62704. What's the right withholding?",
+    "ADDRESS \"1428 Elm Street, Apt 5B, Springfield, IL 62704\" in: Hi, I'm filling out a W-4 for my new hire, Jessica Moreno, SSN 512-48-3307, DOB 09/17/1994. Her address is 1428 Elm Street, Apt 5B, Springfield, IL 62704. What's the right withholding?",
+    "PERSON \"Lukas Becker\" in: Please wire EUR 2,500 to Lukas Becker, IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX, reference rent December.",
+    "PERSON \"Oliver Bennett\" in: Hi, I'm Oliver Bennett, you can reach me at oliver.bennett@protonmail.com or 07700 900461. My flat is at 22 Baker Lane, London NW1 6XE.",
+    "PHONE \"07700 900461\" in: Hi, I'm Oliver Bennett, you can reach me at oliver.bennett@protonmail.com or 07700 900461. My flat is at 22 Baker Lane, London NW1 6XE.",
+    "ADDRESS \"22 Baker Lane, London NW1 6XE\" in: Hi, I'm Oliver Bennett, you can reach me at oliver.bennett@protonmail.com or 07700 900461. My flat is at 22 Baker Lane, London NW1 6XE.",
+    "PERSON \"Kulkarni\" in: first_name=Sneha&last_name=Kulkarni&email=sneha.k@rediffmail.com&phone=8806123459&pan=CXQPK7392M",
+    "PERSON \"Sofia Rossi\" in: Attendees: Sofia Rossi (sofia.rossi@mailbox.it, +39 347 812 0945), Kenji Tanaka (k.tanaka@example.jp, +81 90-4821-7365)",
+    "PERSON \"Kenji Tanaka\" in: Attendees: Sofia Rossi (sofia.rossi@mailbox.it, +39 347 812 0945), Kenji Tanaka (k.tanaka@example.jp, +81 90-4821-7365)",
+    "PASSPORT \"Z7419035\" in: NAME: MOHAMMED IRFAN KHAN\nPASSPORT NO: Z7419035\nDATE OF BIRTH: 02/02/1988\nPLACE OF BIRTH: HYDERABAD",
+    "ADDRESS \"742 Evergreen Terrace, Sacramento, CA 95814\" in: California DL D4829163, issued to Emily Carter, 742 Evergreen Terrace, Sacramento, CA 95814. Is it valid for domestic flights?",
+    "PASSWORD \"Welcome123!\" in: Admin log: temporary password set to Welcome123! for the new joiner; please remind Anjali to change it at first login."
+  ],
+  "falsePositives": [
+    "AMOUNT \"Rs. 14,999\" in: Dear Sir, I am writing regarding an unauthorized debit from my savings account no. 50100234871265 held at HDFC Bank, IFSC HDFC0001873. The amount of Rs. 14,999 was debited on 3rd Nov. Kindly reverse it.\nRegards,\nMeenakshi Subramanian",
+    "LAUNCH_DATE \"2026-11-02T10:14\" in: 2026-11-02T10:14:22Z WARN auth failed for user priya.n@acmecorp.io from 203.0.113.45 (device 3C:22:FB:9A:41:07) after 5 attempts",
+    "AMOUNT \"EUR 2,500\" in: Please wire EUR 2,500 to Lukas Becker, IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX, reference rent December.",
+    "AMOUNT \"₹29,990\" in: The Sony WH-1000XM5 is priced at ₹29,990 on Flipkart, down from ₹34,990 last month.",
+    "AMOUNT \"₹34,990\" in: The Sony WH-1000XM5 is priced at ₹29,990 on Flipkart, down from ₹34,990 last month.",
+    "AMOUNT \"$4,820,000\" in: REVENUE GREW 18.4% YOY TO $4,820,000 IN Q3 FY2026, WITH EBITDA MARGIN AT 22.7%.",
+    "AMOUNT \"Rs. 1,47,500\" in: Invoice INV-2026-004817 for 3 licenses totals Rs. 1,47,500 including 18% GST, due on 15/01/2027.",
+    "IP_ADDRESS \"4.2.10.118\" in: Router firmware 4.2.10.118 fixes the Wi-Fi drop issue; update it via Settings > System > Update."
+  ]
+}

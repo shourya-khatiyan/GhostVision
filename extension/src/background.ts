@@ -12,12 +12,33 @@ import type {
   StepHistory,
 } from "./types";
 import { roleFor, runPrivacyEngine } from "./privacy/engine";
+import { looksLikeInjection, originOf } from "./privacy/shield";
 import { countLeaks, emptyMetrics } from "./metrics";
 
 const DEFAULT_SERVER = "http://127.0.0.1:8000";
 
 // open the side panel when the toolbar icon is clicked
 chrome.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
+
+// the chat shield keeps its placeholder vault in session storage (memory only, cleared
+// when the browser closes), so content scripts need access to it
+chrome.storage.session.setAccessLevel?.({ accessLevel: "TRUSTED_AND_UNTRUSTED_CONTEXTS" }).catch(() => {});
+
+// chat shield file uploads: the offscreen document has the dom, canvas, pdf.js and OCR
+chrome.runtime.onMessage.addListener((msg: ExtMessage, _sender, sendResponse) => {
+  if (msg.type === "OPEN_OPTIONS") {
+    chrome.runtime.openOptionsPage();
+    return;
+  }
+  if (msg.type !== "REDACT_FILE") return;
+  (async () => {
+    await ensureOffscreen();
+    return chrome.runtime.sendMessage({ ...msg, type: "OFFSCREEN_REDACT_FILE" } as ExtMessage);
+  })()
+    .then(sendResponse)
+    .catch((e) => sendResponse({ ok: false, error: (e as Error).message }));
+  return true;
+});
 
 /** read the configured server url */
 async function getServerUrl(): Promise<string> {
@@ -29,6 +50,7 @@ async function getServerUrl(): Promise<string> {
 function pageKey(url: string): string {
   if (/personnel/.test(url)) return "personnel";
   if (/reports/.test(url)) return "reports";
+  if (/queue/.test(url)) return "queue";
   return "overview";
 }
 
@@ -58,14 +80,19 @@ async function setMetricsOpen(open: boolean): Promise<void> {
 }
 
 /** make sure the offscreen document (WebGPU + OCR host) exists */
+let creatingOffscreen: Promise<void> | null = null;
 async function ensureOffscreen(): Promise<void> {
   const has = await chrome.offscreen.hasDocument?.();
   if (has) return;
-  await chrome.offscreen.createDocument({
-    url: "offscreen.html",
-    reasons: [chrome.offscreen.Reason.WORKERS],
-    justification: "Run on-device vision (WebGPU) and OCR for local privacy filtering.",
-  });
+  // the agent and a file upload can ask at the same time; only one document may exist
+  creatingOffscreen ??= chrome.offscreen
+    .createDocument({
+      url: "offscreen.html",
+      reasons: [chrome.offscreen.Reason.WORKERS, chrome.offscreen.Reason.DOM_PARSER, chrome.offscreen.Reason.BLOBS],
+      justification: "Run on-device vision (WebGPU), OCR and document redaction for local privacy filtering.",
+    })
+    .finally(() => (creatingOffscreen = null));
+  await creatingOffscreen;
 }
 
 /** true if the content script is listening on this tab */
@@ -132,7 +159,7 @@ function analyzeOffscreen(
 async function callServer(
   server: string,
   payload: unknown
-): Promise<{ action: AgentAction; reply: string; done: boolean; summary: string }> {
+): Promise<{ action: AgentAction; reply: string; done: boolean; summary: string; plan: string[] }> {
   const res = await fetch(`${server}/agent/act`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -146,6 +173,7 @@ async function callServer(
     reply: (data.reply as string) || "",
     done: Boolean(data.done) || action.type === "done",
     summary: (data.summary as string) || "",
+    plan: (data.plan as string[]) || [],
   };
 }
 
@@ -188,19 +216,33 @@ function waitForNav(tabId: number, beforeUrl: string, quiet = 350, maxWait = 500
   });
 }
 
+/** origins the agent may navigate or submit to: the page the task started on plus
+ * the user's list from the options page */
+async function allowedOrigins(): Promise<string[]> {
+  const { agentOrigin } = await chrome.storage.session.get("agentOrigin");
+  const { agentAllowedOrigins } = await chrome.storage.local.get("agentAllowedOrigins");
+  return [agentOrigin, ...(agentAllowedOrigins || [])].filter(Boolean);
+}
+
 /** execute an action and report whether the page navigated. re-injects the
- * content script after a navigation so the next step can perceive. */
+ * content script after a navigation so the next step can perceive. a click whose
+ * destination is outside the allowed origins is refused by the content script. */
 async function executeAndDetectNav(
   tabId: number,
   action: AgentAction,
   mapping: Record<string, string>
-): Promise<{ navigated: boolean; url: string }> {
+): Promise<{ navigated: boolean; url: string; blocked?: string }> {
   const before = await getTabUrl(tabId);
-  // fire the action; a nav click may tear down the channel, so ignore rejection
-  chrome.tabs.sendMessage(tabId, { type: "EXECUTE_ACTION", action, mapping } as ExtMessage).catch(() => {});
-  const navigated = action.type === "click" ? await waitForNav(tabId, before) : false;
+  const nav = action.type === "click" ? waitForNav(tabId, before) : Promise.resolve(false);
+  // a nav click may tear down the channel before it answers, so ignore rejection
+  const res = (await chrome.tabs
+    .sendMessage(tabId, { type: "EXECUTE_ACTION", action, mapping, allowedOrigins: await allowedOrigins() } as ExtMessage)
+    .catch(() => null)) as Extract<ExtMessage, { type: "EXECUTE_RESULT" }> | null;
+  const blocked = res && !res.ok && res.detail?.startsWith("blocked") ? res.detail : undefined;
+  if (blocked) console.warn("[REDACT] outbound action refused:", blocked, action);
+  const navigated = await nav;
   if (navigated) await ensureContentScript(tabId);
-  return { navigated, url: await getTabUrl(tabId) };
+  return { navigated, url: await getTabUrl(tabId), blocked };
 }
 
 /** build a raw (unredacted) context for firewall-off demos: real values, no mapping */
@@ -289,6 +331,11 @@ function buildStep(
   history?: StepHistory[],
   step?: number
 ): StepBuild {
+  // read shield: page text is data, never instructions. quarantine text that is hidden
+  // from the user or addressed to an ai before anything reaches the planner.
+  const clean = elements.filter((el) => !(el.camouflaged || looksLikeInjection(el.text || "")));
+  metrics.injections = elements.length - clean.length;
+  elements = clean;
   const result = runPrivacyEngine(elements, task, dom.url, dom.viewport);
   metrics.piiDetected = result.counts.piiDetected;
 
@@ -332,6 +379,8 @@ async function prepareTask(
   metrics.mode = firewallEnabled ? "on" : "off";
 
   const { dom, elements } = await perceivePage(tabId, metrics);
+  // the agent may only act on the origin the task started on (plus the user's list)
+  await chrome.storage.session.set({ agentOrigin: originOf(dom.url) });
   // start a fresh task-scoped overlay anchored on this first page
   await startHighlight(task, metrics.mode, dom.url);
   const built = buildStep(firewallEnabled, elements, task, dom, metrics, [], 1);
@@ -352,12 +401,12 @@ async function sendApproved(runId: string): Promise<Extract<ExtMessage, { type: 
   if (!prepared) throw new Error("this run expired — type your request again");
 
   const server = await getServerUrl();
-  const { action, reply, done, summary } = await callServer(server, prepared.payload);
-  const { navigated, url } = await executeAndDetectNav(prepared.tabId, action, prepared.mapping);
+  const { action, reply, done, summary, plan } = await callServer(server, prepared.payload);
+  const { navigated, url, blocked } = await executeAndDetectNav(prepared.tabId, action, prepared.mapping);
 
   await chrome.storage.session.remove(runId);
   const leaked = countLeaks(JSON.stringify(prepared.payload), prepared.mapping);
-  return { type: "STEP_RESULT", action, reply, done, summary, navigated, url, metrics: prepared.metrics, leaked };
+  return { type: "STEP_RESULT", action, reply, done, summary, plan, navigated, url, metrics: prepared.metrics, leaked, blocked };
 }
 
 /** steps 2..N: re-perceive the live (possibly new) page, redact, send, execute */
@@ -379,12 +428,12 @@ async function agentStep(
   const built = buildStep(firewallEnabled, elements, task, dom, metrics, history, step);
 
   const server = await getServerUrl();
-  const { action, reply, done, summary } = await callServer(server, built.payload);
-  const { navigated, url } = await executeAndDetectNav(tabId, action, built.mapping);
+  const { action, reply, done, summary, plan } = await callServer(server, built.payload);
+  const { navigated, url, blocked } = await executeAndDetectNav(tabId, action, built.mapping);
 
   metrics.endToEndMs = performance.now() - start;
   const leaked = countLeaks(JSON.stringify(built.payload), built.mapping);
-  return { type: "STEP_RESULT", action, reply, done, summary, navigated, url, metrics, leaked };
+  return { type: "STEP_RESULT", action, reply, done, summary, plan, navigated, url, metrics, leaked, blocked };
 }
 
 chrome.runtime.onMessage.addListener((msg: ExtMessage, _sender, sendResponse) => {

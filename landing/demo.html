@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REDACT — follow one request, end to end</title>
+    <meta name="description" content="A step-by-step walkthrough of what an AI browser agent sees and what it never sees, with the firewall off and on." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M4 30V14a12 12 0 0 1 24 0v16z%27 fill=%27%2315181d%27/%3E%3Crect x=%278%27 y=%2714%27 width=%2716%27 height=%275%27 fill=%27%23f3efe6%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/demo.css" />
+    <link rel="stylesheet" href="/src/story.css" />
+  </head>
+  <body class="demo-page story">
+    <header class="top">
+      <a class="logo" href="/" aria-label="REDACT home"><span class="logo-mark" aria-hidden="true"></span>REDACT</a>
+      <nav aria-label="Sections"><a href="/">Overview</a><a href="/playground.html">Playground</a><a href="/dashboard.html">Dashboard</a><a class="nav-cta" href="/demo.html" aria-current="page">Agent demo</a><span id="sound-slot"></span></nav>
+    </header>
+
+    <main>
+      <section class="d-intro" data-theme="paper">
+        <p class="eyebrow">Agent demo</p>
+        <h1>Follow one request.<br /><em class="safe">From page to AI and back.</em></h1>
+        <p class="lede">A real page, the real engine. Change the task, watch the decisions change.</p>
+      </section>
+
+      <section class="d-sec" id="s0" data-theme="ink">
+        <h2><span class="num">0</span>The big picture</h2>
+        <p class="sec-lede">Real data stays left. Only tokens cross.</p>
+        <div class="zones">
+          <div class="zone dev">
+            <h3>Your computer</h3>
+            <ul>
+              <li><b>The web page</b> with the real names, emails and codes</li>
+              <li><b>The screenshot</b> of the page</li>
+              <li><b>Vision model + OCR</b> read text inside images</li>
+              <li><b>Privacy engine</b> finds sensitive values and decides what to hide</li>
+              <li><b>Mapping table</b> <code>&lt;EMAIL_1&gt;</code> → the real email</li>
+            </ul>
+            <p class="zone-note">Everything here stays in your browser.</p>
+          </div>
+          <div class="wire">
+            <div class="wire-row out"><span>Sends</span><b class="flow" aria-hidden="true"><i></i><i></i><i></i></b><div>Page structure and <b>placeholders</b><br /><small>"Submit Report" button, <code>&lt;PERSON_1&gt;</code>…</small></div><i aria-hidden="true">→</i></div>
+            <div class="wire-row in"><i aria-hidden="true">←</i><span>Returns</span><div>One <b>action</b><br /><small>"type <code>&lt;EMAIL_1&gt;</code> into the email box"</small></div></div>
+            <div class="wire-row never"><span>Never sent</span><div>Screenshot · real values · mapping table</div></div>
+          </div>
+          <div class="zone cloud">
+            <h3>Cloud AI server</h3>
+            <ul>
+              <li><b>Reasoning model</b> decides the next click or typing</li>
+              <li><b>Request log</b> keeps what it received</li>
+            </ul>
+            <p class="zone-note">Only knows what it was sent. With the firewall on, that contains no real personal data.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ctl" role="region" aria-label="Choose the task">
+        <div class="ctl-row">
+          <span class="ctl-l">The agent's task</span>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="ctl-row">
+          <input id="task" type="text" aria-label="Task text" spellcheck="false" />
+          <span class="ctl-n" id="task-note"></span>
+        </div>
+      </div>
+
+      <section class="d-sec" id="s1" data-theme="paper">
+        <h2><span class="num">1</span>The page the agent is looking at</h2>
+        <p class="sec-lede"><span class="k hide">Red</span> = hidden. <span class="k keep">Green</span> = allowed for this task.</p>
+        <div class="pagewrap"><div class="pageview" id="pageview"></div></div>
+      </section>
+
+      <section class="d-sec" id="s2" data-theme="paper">
+        <h2><span class="num">2</span>Detect, then decide, field by field</h2>
+        <p class="sec-lede">Is it sensitive? Does the task need it?</p>
+        <div class="tbl-wrap"><table class="ledger" id="ledger"></table></div>
+        <p class="fine">Confidence is how sure the detector is. Anything uncertain is hidden (fail-safe). A value that is only <em>sometimes</em> sensitive, like a ticket number, is released only when the task needs it. That rule is called <b>minimum necessary disclosure</b>.</p>
+      </section>
+
+      <section class="d-sec" id="s3" data-theme="paper">
+        <h2><span class="num">3</span>What actually leaves your computer</h2>
+        <p class="sec-lede">Same page. Two ways out.</p>
+        <div class="vs">
+          <div class="pane off">
+            <div class="pane-h"><span class="badge off">Firewall OFF</span><b id="off-count"></b></div>
+            <pre id="off-payload"></pre>
+          </div>
+          <div class="pane on">
+            <div class="pane-h"><span class="badge on">Firewall ON</span><b id="on-count"></b></div>
+            <pre id="on-payload"></pre>
+          </div>
+        </div>
+        <div class="score" id="score"></div>
+      </section>
+
+      <section class="d-sec" id="s4" data-theme="paper">
+        <h2><span class="num">4</span>What the cloud does with it</h2>
+        <p class="sec-lede">Send both to the server. See what it keeps.</p>
+        <button class="btn solid" id="send">Send both to the server</button>
+        <div class="cloud-out" id="cloud-out" hidden></div>
+      </section>
+
+      <section class="d-sec" id="s5" data-theme="paper">
+        <h2><span class="num">5</span>Back on your computer: real values return</h2>
+        <p class="sec-lede">Click a token. Only your device can open it.</p>
+        <div class="remap">
+          <div class="remap-l"><h3>Mapping table <span class="lock">stays on this device</span></h3><div id="mapping"></div></div>
+          <div class="remap-r">
+            <h3>The agent's reply</h3>
+            <div class="action" id="action">click a placeholder →</div>
+            <h3>Your device does</h3>
+            <div class="action done" id="resolved">…</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="d-sec" id="s6" data-theme="paper">
+        <h2><span class="num">6</span>In plain words</h2>
+        <div class="plain">
+          <div><h3>Firewall off</h3><p>The cloud receives the real name, email, access key and one-time code. It can store them, log them, or leak them. You would never know.</p></div>
+          <div><h3>Firewall on</h3><p>The cloud receives the page's layout and harmless labels, so it can still act. Anything personal arrives as a placeholder. The screenshot and the lookup table never leave.</p></div>
+          <div><h3>The agent still works</h3><p>It does not need to know <i>who</i> someone is to click "Submit". It only needs to know <i>where</i> the Submit button is, and that is kept.</p></div>
+        </div>
+        <dl class="gloss">
+          <dt>PII</dt><dd>Personally identifiable information: names, emails, phone numbers, IDs.</dd>
+          <dt>Placeholder</dt><dd>A stand-in like <code>&lt;PERSON_1&gt;</code>. The same real value always gets the same placeholder, so the AI can still tell "same person" apart from "different person".</dd>
+          <dt>Mapping table</dt><dd>The private list on your device that links each placeholder back to the real value.</dd>
+          <dt>Task-aware policy</dt><dd>The rule that decides, per task, which sometimes-sensitive values are really needed.</dd>
+        </dl>
+        <p class="cta-row"><a class="btn solid" href="/dashboard.html">See the numbers over time</a><a class="btn" href="/">Back to overview</a></p>
+      </section>
+    </main>
+    <script type="module" src="/src/demo.js"></script>
+  </body>
+</html>

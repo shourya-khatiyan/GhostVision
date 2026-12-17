@@ -34,3 +34,10 @@ eval/data/webpii/
 Thumbs.db
 *.log
 agent-tools/
+
+# analytics db
+server/data/
+
+# runtime assets copied for the landing page
+landing/public/vendor/
+landing/public/samples/

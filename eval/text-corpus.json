@@ -1,0 +1,399 @@
+{
+  "about": "Synthetic, hand-labelled sentences for span-level evaluation of the masking engine. Every value is invented. entities lists [TYPE, exact text]; an empty list means nothing should be hidden. Money amounts are not labelled: prices and refunds are not personal data (hidden only in strict mode).",
+  "cases": [
+    {
+      "text": "Hi, I'm Arjun Mehta, my number is 98201 33445.",
+      "entities": [
+        [
+          "PERSON",
+          "Arjun Mehta"
+        ],
+        [
+          "PHONE",
+          "98201 33445"
+        ]
+      ]
+    },
+    {
+      "text": "Send the invoice to kavita.rao@infosys.com by Friday.",
+      "entities": [
+        [
+          "EMAIL",
+          "kavita.rao@infosys.com"
+        ]
+      ]
+    },
+    {
+      "text": "My PAN card number is AKPPS7621Q, please update it.",
+      "entities": [
+        [
+          "PAN",
+          "AKPPS7621Q"
+        ]
+      ]
+    },
+    {
+      "text": "Aadhaar: 4987 5632 1046 for the KYC form.",
+      "entities": [
+        [
+          "AADHAAR",
+          "4987 5632 1046"
+        ]
+      ]
+    },
+    {
+      "text": "Card 4539 1488 0343 6467 expires 09/27, CVV not shared.",
+      "entities": [
+        [
+          "CARD",
+          "4539 1488 0343 6467"
+        ]
+      ]
+    },
+    {
+      "text": "Transfer to A/c No 50200012345678, IFSC HDFC0000123.",
+      "entities": [
+        [
+          "BANK_ACCOUNT",
+          "50200012345678"
+        ],
+        [
+          "IFSC",
+          "HDFC0000123"
+        ]
+      ]
+    },
+    {
+      "text": "Pay me on UPI: rohit.k@okaxis",
+      "entities": [
+        [
+          "UPI_ID",
+          "rohit.k@okaxis"
+        ]
+      ]
+    },
+    {
+      "text": "Ship it to Address: Flat 302, Sai Residency, Baner Road, Pune 411045",
+      "entities": [
+        [
+          "ADDRESS",
+          "Flat 302, Sai Residency, Baner Road, Pune 411045"
+        ]
+      ]
+    },
+    {
+      "text": "Dear Mrs. Lakshmi Iyer, your appointment is confirmed.",
+      "entities": [
+        [
+          "PERSON",
+          "Mrs. Lakshmi Iyer"
+        ]
+      ]
+    },
+    {
+      "text": "Regards,\nNikhil Bansal\nSenior Analyst",
+      "entities": [
+        [
+          "PERSON",
+          "Nikhil Bansal"
+        ]
+      ]
+    },
+    {
+      "text": "Patient name: RAMESH KUMAR, DOB: 03/02/1978",
+      "entities": [
+        [
+          "PERSON",
+          "RAMESH KUMAR"
+        ],
+        [
+          "DOB",
+          "03/02/1978"
+        ]
+      ]
+    },
+    {
+      "text": "Your OTP is 552901. Do not share it with anyone.",
+      "entities": [
+        [
+          "OTP",
+          "552901"
+        ]
+      ]
+    },
+    {
+      "text": "export OPENAI_API_KEY=sk-proj-9fKx2mQ7vB4nL8tR1cZ6yH3wD5jP0sA",
+      "entities": [
+        [
+          "SECRET",
+          "sk-proj-9fKx2mQ7vB4nL8tR1cZ6yH3wD5jP0sA"
+        ]
+      ]
+    },
+    {
+      "text": "AWS creds: AKIAIOSFODNN7EXAMPLE in the old config",
+      "entities": [
+        [
+          "API_KEY",
+          "AKIAIOSFODNN7EXAMPLE"
+        ]
+      ]
+    },
+    {
+      "text": "DATABASE_URL=postgres://app:Winter2026!@10.0.4.12:5432/prod",
+      "entities": [
+        [
+          "PASSWORD",
+          "Winter2026!"
+        ],
+        [
+          "IP_ADDRESS",
+          "10.0.4.12"
+        ]
+      ]
+    },
+    {
+      "text": "The wifi password is chai@1234 for guests.",
+      "entities": [
+        [
+          "PASSWORD",
+          "chai@1234"
+        ]
+      ]
+    },
+    {
+      "text": "GitHub token ghp_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8 leaked in CI logs.",
+      "entities": [
+        [
+          "API_KEY",
+          "ghp_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"
+        ]
+      ]
+    },
+    {
+      "text": "Call the office on +44 20 7946 0958 after 10am.",
+      "entities": [
+        [
+          "PHONE",
+          "+44 20 7946 0958"
+        ]
+      ]
+    },
+    {
+      "text": "Passport no. K8273641 was issued in Chennai.",
+      "entities": [
+        [
+          "PASSPORT",
+          "K8273641"
+        ]
+      ]
+    },
+    {
+      "text": "Voter ID: XYZ1234567",
+      "entities": [
+        [
+          "VOTER_ID",
+          "XYZ1234567"
+        ]
+      ]
+    },
+    {
+      "text": "GSTIN 27AAPFU0939F1ZV is on the bill.",
+      "entities": [
+        [
+          "GSTIN",
+          "27AAPFU0939F1ZV"
+        ]
+      ]
+    },
+    {
+      "text": "Vehicle registration MH 12 AB 4521 was parked outside.",
+      "entities": [
+        [
+          "VEHICLE_REG",
+          "MH 12 AB 4521"
+        ]
+      ]
+    },
+    {
+      "text": "Server 192.168.10.45 rejected the handshake.",
+      "entities": [
+        [
+          "IP_ADDRESS",
+          "192.168.10.45"
+        ]
+      ]
+    },
+    {
+      "text": "Please loop in Sanjay Gupta and Pooja Nair on this thread.",
+      "entities": [
+        [
+          "PERSON",
+          "Sanjay Gupta"
+        ],
+        [
+          "PERSON",
+          "Pooja Nair"
+        ]
+      ]
+    },
+    {
+      "text": "Reported by: Farhan Qureshi (farhan.q@tcs.com, 91234 56780)",
+      "entities": [
+        [
+          "PERSON",
+          "Farhan Qureshi"
+        ],
+        [
+          "EMAIL",
+          "farhan.q@tcs.com"
+        ],
+        [
+          "PHONE",
+          "91234 56780"
+        ]
+      ]
+    },
+    {
+      "text": "Employee: Dr. Meera Joshi, emp id HR-2231, born 12 March 1985",
+      "entities": [
+        [
+          "PERSON",
+          "Dr. Meera Joshi"
+        ],
+        [
+          "DOB",
+          "12 March 1985"
+        ]
+      ]
+    },
+    {
+      "text": "Use the JWT eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTYifQ.dGVzdHNpZ25hdHVyZTEyMw for testing.",
+      "entities": [
+        [
+          "API_KEY",
+          "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTYifQ.dGVzdHNpZ25hdHVyZTEyMw"
+        ]
+      ]
+    },
+    {
+      "text": "Download link: https://files.example.com/report.pdf?token=9a8b7c6d5e4f3a2b1c0d",
+      "entities": [
+        [
+          "SECRET",
+          "9a8b7c6d5e4f3a2b1c0d"
+        ]
+      ]
+    },
+    {
+      "text": "Customer Anjali Verma (anjali.verma@gmail.com) asked for a refund of Rs. 4,500.",
+      "entities": [
+        [
+          "PERSON",
+          "Anjali Verma"
+        ],
+        [
+          "EMAIL",
+          "anjali.verma@gmail.com"
+        ]
+      ]
+    },
+    {
+      "text": "Her mobile: 7012345678, alternate 080-2345 6789",
+      "entities": [
+        [
+          "PHONE",
+          "7012345678"
+        ],
+        [
+          "PHONE",
+          "080-2345 6789"
+        ]
+      ]
+    },
+    {
+      "text": "Driving licence KA01 20190012345 renewed last year.",
+      "entities": [
+        [
+          "DRIVING_LICENSE",
+          "KA01 20190012345"
+        ]
+      ]
+    },
+    {
+      "text": "SSN 123-45-6789 appears on the W-2.",
+      "entities": [
+        [
+          "SSN",
+          "123-45-6789"
+        ]
+      ]
+    },
+    {
+      "text": "Location: 12.9716, 77.5946 near the station.",
+      "entities": [
+        [
+          "COORD",
+          "12.9716, 77.5946"
+        ]
+      ]
+    },
+    {
+      "text": "MAC address 3C:22:FB:9A:10:7E is whitelisted.",
+      "entities": [
+        [
+          "MAC_ADDRESS",
+          "3C:22:FB:9A:10:7E"
+        ]
+      ]
+    },
+    {
+      "text": "Summarise this paragraph about photosynthesis in plants.",
+      "entities": []
+    },
+    {
+      "text": "The meeting is on 14/03/2026 at 3 pm in Room 4.",
+      "entities": []
+    },
+    {
+      "text": "Order #458812 shipped with 3 items totalling 12 units.",
+      "entities": []
+    },
+    {
+      "text": "Version 2.4.1 fixes the login bug on Android 14.",
+      "entities": []
+    },
+    {
+      "text": "Write a Python function that sorts a list of 1000 numbers.",
+      "entities": []
+    },
+    {
+      "text": "The Attitude Control team will review the Propulsion report.",
+      "entities": []
+    },
+    {
+      "text": "Click Submit Report, then open the Overview tab.",
+      "entities": []
+    },
+    {
+      "text": "India won the match by 6 wickets in Mumbai.",
+      "entities": []
+    },
+    {
+      "text": "Explain the difference between TCP and UDP.",
+      "entities": []
+    },
+    {
+      "text": "Revenue grew 18% year over year in Q3 2025.",
+      "entities": []
+    },
+    {
+      "text": "The commit hash 9fceb02d0ae598e95dc970b74767f19372d61af8 broke the build.",
+      "entities": []
+    },
+    {
+      "text": "Use uuid 123e4567-e89b-12d3-a456-426614174000 as the request id.",
+      "entities": []
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "about": "Synthetic Hindi / Hinglish sentences for span-level evaluation. Every value is invented. entities lists [TYPE, exact text]; empty = nothing should be hidden. Note: written by the same author as the Hindi recognizer, so treat scores as a sanity check, not a blind result.",
+  "cases": [
+    {
+      "text": "नाम: रमेश कुमार वर्मा\nआधार: 2345 6789 0124\nमोबाइल: 9876543210",
+      "entities": [
+        [
+          "PERSON",
+          "रमेश कुमार वर्मा"
+        ],
+        [
+          "AADHAAR",
+          "2345 6789 0124"
+        ],
+        [
+          "PHONE",
+          "9876543210"
+        ]
+      ]
+    },
+    {
+      "text": "मेरा आधार नंबर ४५६७ ८९०१ २३४१ है, कृपया KYC अपडेट करें।",
+      "entities": [
+        [
+          "AADHAAR",
+          "४५६७ ८९०१ २३४१"
+        ]
+      ]
+    },
+    {
+      "text": "श्रीमती सुनीता देवी पत्नी श्री राजेश यादव ने बैंक में शिकायत दर्ज की।",
+      "entities": [
+        [
+          "PERSON",
+          "सुनीता देवी"
+        ],
+        [
+          "PERSON",
+          "राजेश यादव"
+        ]
+      ]
+    },
+    {
+      "text": "पिता का नाम: सुरेश प्रसाद गुप्ता",
+      "entities": [
+        [
+          "PERSON",
+          "सुरेश प्रसाद गुप्ता"
+        ]
+      ]
+    },
+    {
+      "text": "पता: ग्राम रामपुर, तहसील सदर, ज़िला सीतापुर, उत्तर प्रदेश",
+      "entities": [
+        [
+          "ADDRESS",
+          "ग्राम रामपुर, तहसील सदर, ज़िला सीतापुर, उत्तर प्रदेश"
+        ]
+      ]
+    },
+    {
+      "text": "मैं ग्राम बेलवा, तहसील हाटा, जिला कुशीनगर पिन 274149 का निवासी हूँ।",
+      "entities": [
+        [
+          "ADDRESS",
+          "ग्राम बेलवा, तहसील हाटा, जिला कुशीनगर पिन 274149"
+        ]
+      ]
+    },
+    {
+      "text": "मेरा पैन ABCPV1234K है और खाता संख्या 31245678901 है।",
+      "entities": [
+        [
+          "PAN",
+          "ABCPV1234K"
+        ],
+        [
+          "BANK_ACCOUNT",
+          "31245678901"
+        ]
+      ]
+    },
+    {
+      "text": "Mera naam Priya Singh hai, aadhaar 5678 9012 3458, phone 98450 11234",
+      "entities": [
+        [
+          "PERSON",
+          "Priya Singh"
+        ],
+        [
+          "AADHAAR",
+          "5678 9012 3458"
+        ],
+        [
+          "PHONE",
+          "98450 11234"
+        ]
+      ]
+    },
+    {
+      "text": "मेरा फ़ोन नंबर ९८२०१ ३३४४५ है, ईमेल anita.sharma@gmail.com पर भेजें।",
+      "entities": [
+        [
+          "PHONE",
+          "९८२०१ ३३४४५"
+        ],
+        [
+          "EMAIL",
+          "anita.sharma@gmail.com"
+        ]
+      ]
+    },
+    {
+      "text": "कुमारी नेहा चौहान, आधार ६७८९ ०१२३ ४५६०",
+      "entities": [
+        [
+          "PERSON",
+          "नेहा चौहान"
+        ],
+        [
+          "AADHAAR",
+          "६७८९ ०१२३ ४५६०"
+        ]
+      ]
+    },
+    {
+      "text": "जन्म तिथि: 15/08/1990, नाम: अमित पटेल",
+      "entities": [
+        [
+          "DOB",
+          "15/08/1990"
+        ],
+        [
+          "PERSON",
+          "अमित पटेल"
+        ]
+      ]
+    },
+    {
+      "text": "राम कुमार पुत्र श्याम लाल, मोबाइल 7012345678",
+      "entities": [
+        [
+          "PERSON",
+          "राम कुमार"
+        ],
+        [
+          "PERSON",
+          "श्याम लाल"
+        ],
+        [
+          "PHONE",
+          "7012345678"
+        ]
+      ]
+    },
+    {
+      "text": "UPI ID ramesh.verma@oksbi पर ₹500 भेज दिए थे लेकिन रिफंड नहीं मिला।",
+      "entities": [
+        [
+          "UPI_ID",
+          "ramesh.verma@oksbi"
+        ]
+      ]
+    },
+    {
+      "text": "आवेदक: मोहन लाल शर्मा, पिनकोड 110001",
+      "entities": [
+        [
+          "PERSON",
+          "मोहन लाल शर्मा"
+        ],
+        [
+          "PIN_CODE",
+          "110001"
+        ]
+      ]
+    },
+    {
+      "text": "Bhai mera account number 123456789012 hai SBI mein, IFSC SBIN0001234",
+      "entities": [
+        [
+          "BANK_ACCOUNT",
+          "123456789012"
+        ],
+        [
+          "IFSC",
+          "SBIN0001234"
+        ]
+      ]
+    },
+    {
+      "text": "आज मौसम बहुत अच्छा है और हम बाज़ार जा रहे हैं।",
+      "entities": []
+    },
+    {
+      "text": "नाम में क्या रखा है?",
+      "entities": []
+    },
+    {
+      "text": "ग्रामीण क्षेत्रों में ५०० किसानों को लाभ मिला।",
+      "entities": []
+    },
+    {
+      "text": "बैठक २०२४ में हुई थी, कुल १२ सदस्य उपस्थित थे।",
+      "entities": []
+    },
+    {
+      "text": "सरकार ने 2025 में 1500 करोड़ रुपये की योजना शुरू की।",
+      "entities": []
+    },
+    {
+      "text": "कृपया फॉर्म भरकर अगले सोमवार तक जमा करें।",
+      "entities": []
+    },
+    {
+      "text": "Kal meeting 3 baje hai, report ready rakhna.",
+      "entities": []
+    },
+    {
+      "text": "ज़िला स्तर पर स्वास्थ्य शिविर लगाया जाएगा।",
+      "entities": []
+    },
+    {
+      "text": "इस अध्याय में १० प्रश्न और ४ उदाहरण हैं।",
+      "entities": []
+    }
+  ]
+}

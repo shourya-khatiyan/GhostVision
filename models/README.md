@@ -1,6 +1,6 @@
 # Vision model (WebRedact → ONNX)
 
-GhostVision's on-device vision path uses **WebRedact** from the WebPII benchmark
+REDACT's on-device vision path uses **WebRedact** from the WebPII benchmark
 (CC-BY-SA-4.0): a YOLO-style detector for `text` / `image` regions in screenshots.
 
 Source: https://github.com/WebPII/models (files under `webredact/`)

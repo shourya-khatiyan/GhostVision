@@ -1,8 +1,8 @@
 {
-  "name": "ghostvision-sandbox",
+  "name": "redact-sandbox",
   "private": true,
   "version": "0.1.0",
-  "description": "ISRO-style confidential dashboard used to demo GhostVision",
+  "description": "ISRO-style confidential dashboard used to demo REDACT",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5180 --strictPort",

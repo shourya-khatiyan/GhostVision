@@ -4,6 +4,7 @@
 // executor can target later.
 
 import type { PerceivedElement, Rect, Sensitivity } from "../types";
+import { isCamouflaged } from "../privacy/shield";
 
 const OPAQUE_TAGS = new Set(["IMG", "CANVAS", "SVG", "VIDEO", "PICTURE"]);
 const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "HEAD", "META", "LINK"]);
@@ -139,6 +140,7 @@ export function extractDom(): {
         rect: toRect(el),
         tag,
         selector: cssPath(el),
+        camouflaged: isCamouflaged(el) || undefined,
         ...gt,
       });
     }

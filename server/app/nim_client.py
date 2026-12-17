@@ -9,9 +9,11 @@ server side ... during SIH they can use cloud hosted version of these".
 import json
 import os
 import re
+import time
 
 from openai import OpenAI
 
+from . import planner
 from .prompts import SYSTEM_PROMPT, build_user_prompt
 from .schemas import AgentAction, SanitizedContext
 
@@ -21,10 +23,16 @@ _MODEL = os.getenv("NIM_MODEL", "openai/gpt-oss-20b")
 
 _client: OpenAI | None = None
 
+# after a hard failure (retired model, bad key) skip NIM for a while instead of
+# paying a failed round-trip on every step. the message is shown by /health.
+_COOLDOWN_S = 300
+_down_until = 0.0
+last_error = ""
+
 
 def _nim_available() -> bool:
-    """true only when a real key is configured."""
-    return bool(_API_KEY) and _API_KEY != "nvapi-REPLACE_ME"
+    """true only when a real key is configured and NIM is not in cooldown."""
+    return bool(_API_KEY) and _API_KEY != "nvapi-REPLACE_ME" and time.time() >= _down_until
 
 
 def _get_client() -> OpenAI:
@@ -74,10 +82,21 @@ def _heuristic(ctx: SanitizedContext) -> tuple[AgentAction, str, bool, str]:
 
     on_reports = "reports" in url
     on_personnel = "personnel" in url
-    on_overview = not on_reports and not on_personnel
+    on_queue = "queue" in url
+    on_overview = not on_reports and not on_personnel and not on_queue
 
     def summary() -> str:
         return f"Completed '{ctx.task}' in {steps} steps across the console."
+
+    # 0. multi-row tasks run on the anomaly queue; the planner reads row state
+    if planner.is_queue_task(ctx.task):
+        step = planner.next_step(ctx)
+        if step and not (step[2] and any(k in task for k in ("report", "file", "submit"))):
+            return step
+        if step is None:
+            link = _find(ctx.elements, "link", "anomalies")
+            if link:
+                return AgentAction(type="click", selector=link.selector, reason="open queue"), "Opening the Anomaly Queue.", False, ""
 
     # 1. primary action on the overview page
     if on_overview:
@@ -131,6 +150,7 @@ def _heuristic(ctx: SanitizedContext) -> tuple[AgentAction, str, bool, str]:
 _KNOWN_INTENTS = (
     "escalate", "acknowledge", "ack", "report", "file", "submit", "notify",
     "badge", "clearance", "personnel", "roster", "anomaly", "engineer", "gnc", "drift",
+    "assign", "how many", "every", "queue", "critical",
 )
 
 
@@ -169,6 +189,10 @@ def plan_action(ctx: SanitizedContext) -> tuple[AgentAction, str, str, bool, str
         summary = data.get("summary", "") or ("Task complete." if done else "")
         return action, "nim", reply, done, summary
     except Exception as exc:  # noqa: BLE001 - surface reason, fall back for demo continuity
+        global _down_until, last_error
+        last_error = str(exc)[:200]
+        if getattr(exc, "status_code", 0) in (401, 403, 404, 410):
+            _down_until = time.time() + _COOLDOWN_S
         action, reply, done, summary = _heuristic(ctx)
         action.reason = f"nim error ({exc}); used heuristic"
         print(f"[nim] error, fell back to heuristic: {exc}")

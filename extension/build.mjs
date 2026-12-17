@@ -1,4 +1,4 @@
-// build script for the ghostvision MV3 extension.
+// build script for the redact MV3 extension.
 // bundles the TS entrypoints with esbuild and copies static assets + runtime
 // wasm files (onnxruntime-web, tesseract) into dist/.
 
@@ -29,6 +29,8 @@ const entries = {
   content: "src/content.ts",
   offscreen: "src/offscreen.ts",
   sidepanel: "src/sidepanel/sidepanel.ts",
+  chatshield: "src/chatshield/chatshield.ts",
+  options: "src/options/options.ts",
 };
 
 /** copy a single file if it exists */
@@ -86,6 +88,15 @@ function copyStatic() {
   copyFile(join(root, "src/sidepanel/sidepanel.html"), join(dist, "sidepanel.html"));
   copyFile(join(root, "src/sidepanel/sidepanel.css"), join(dist, "sidepanel.css"));
   copyFile(join(root, "src/panel/panel.css"), join(dist, "panel.css"));
+  copyFile(join(root, "src/options/options.html"), join(dist, "options.html"));
+
+  // pdf.js worker + fonts/cmaps/decoders, used by the offscreen document to redact pdfs
+  const pdfjs = pkg("pdfjs-dist");
+  const pdfN =
+    (copyFile(join(pdfjs, "build/pdf.worker.min.mjs"), join(dist, "pdfjs/pdf.worker.min.mjs")) ? 1 : 0) +
+    copyInto(join(pdfjs, "standard_fonts"), join(dist, "pdfjs/standard_fonts")) +
+    copyInto(join(pdfjs, "cmaps"), join(dist, "pdfjs/cmaps")) +
+    copyInto(join(pdfjs, "wasm"), join(dist, "pdfjs/wasm"));
 
   const fontN = copyFonts();
 
@@ -98,12 +109,15 @@ function copyStatic() {
     join(dist, "tesseract/worker.min.js")
   );
   const tcN = copyInto(pkg("tesseract.js-core"), join(dist, "tesseract"));
+  // english ocr model, shipped so ocr works offline and never waits on a public mirror
+  copyFile(pkg("@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz"), join(dist, "tesseract/lang/eng.traineddata.gz"));
+  copyFile(pkg("@tesseract.js-data/hin/4.0.0_best_int/hin.traineddata.gz"), join(dist, "tesseract/lang/hin.traineddata.gz"));
 
   // converted vision model(s), if present
   const mdN = copyInto(join(root, "public/models"), join(dist, "models"));
 
   console.log(
-    `[assets] ort:${ortN} tesseract-worker:${twN ? 1 : 0} tesseract-core:${tcN} models:${mdN} fonts:${fontN}`
+    `[assets] ort:${ortN} tesseract-worker:${twN ? 1 : 0} tesseract-core:${tcN} pdfjs:${pdfN} models:${mdN} fonts:${fontN}`
   );
   if (ortN === 0)
     console.warn("[assets] onnxruntime-web not found - run npm install first");

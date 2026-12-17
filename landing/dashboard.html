@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REDACT — dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M4 30V14a12 12 0 0 1 24 0v16z%27 fill=%27%2315181d%27/%3E%3Crect x=%278%27 y=%2714%27 width=%2716%27 height=%275%27 fill=%27%23f3efe6%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/story.css" />
+  </head>
+  <body class="dash-page story">
+    <header class="top">
+      <a class="logo" href="/" aria-label="REDACT home"><span class="logo-mark" aria-hidden="true"></span>REDACT</a>
+      <nav aria-label="Sections"><a href="/">Overview</a><a href="/playground.html">Playground</a><a href="/demo.html">Agent demo</a><a class="nav-cta" href="/dashboard.html" aria-current="page">Dashboard</a><span id="sound-slot"></span></nav>
+    </header>
+    <main class="metrics full" data-theme="paper">
+      <div class="metrics-h"><h1>Every run.<br /><em class="safe">Counted.</em></h1><button class="btn" id="clear">Clear history</button></div>
+      <div id="dash" aria-live="polite"><p class="src-line">Loading numbers…</p></div>
+    </main>
+    <script type="module" src="/src/dashboard-page.js"></script>
+  </body>
+</html>

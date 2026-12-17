@@ -1,0 +1,22 @@
+{
+  "name": "@redact/files",
+  "private": true,
+  "version": "0.2.0",
+  "description": "In-browser redaction of documents and images (PDF, DOCX, images, plain text) using @redact/core.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@redact/core": "*",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
+    "fflate": "^0.8.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^5.1.1"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts"
+  }
+}

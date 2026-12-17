@@ -1,19 +1,29 @@
 {
-  "name": "ghostvision",
+  "name": "redact",
   "private": true,
   "version": "0.1.0",
-  "description": "GhostVision - a local privacy firewall for AI browser agents (SIH26171)",
+  "description": "REDACT - a local privacy firewall for AI browser agents (SIH26171)",
   "workspaces": [
+    "packages/core",
+    "packages/files",
+    "services/gateway",
     "extension",
-    "sandbox"
+    "sandbox",
+    "landing"
   ],
   "scripts": {
     "dev:sandbox": "npm --workspace sandbox run dev",
     "build:sandbox": "npm --workspace sandbox run build",
     "dev:extension": "npm --workspace extension run dev",
     "build:extension": "npm --workspace extension run build",
-    "build": "npm run build:extension && npm run build:sandbox",
-    "eval": "tsx eval/harness.ts"
+    "build": "npm run build:extension && npm run build:sandbox && npm run build:landing",
+    "start": "node scripts/start-all.mjs",
+    "eval": "tsx eval/harness.ts && tsx eval/text-harness.mts",
+    "dev:landing": "npm --workspace landing run dev",
+    "build:landing": "npm --workspace landing run build",
+    "test": "npm --workspace packages/core test && npm --workspace packages/files test && npm --workspace services/gateway test && npm --workspace extension test",
+    "dev:gateway": "npm --workspace services/gateway run start",
+    "eval:heldout": "tsx eval/text-harness.mts eval/heldout-corpus.json"
   },
   "devDependencies": {
     "tsx": "^4.19.2"

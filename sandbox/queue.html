@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISRO MOSDAC - Anomaly Queue (Restricted)</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="gov-strip">
+      <div class="gov-inner">
+        <span class="gov-hi">भारत सरकार</span>
+        <span class="gov-sep">|</span>
+        <span>Government of India</span>
+        <span class="gov-sep">|</span>
+        <span>Department of Space</span>
+        <span class="gov-right">Session: MOSDAC-OPS &nbsp;·&nbsp; भारतीय मानक समय (IST)</span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="mh-inner">
+        <div class="brand">
+          <span class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="#ff671f" stroke-width="2" />
+              <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,.25)" stroke-width="1" />
+              <ellipse cx="32" cy="32" rx="27" ry="11" stroke="#ff671f" stroke-width="1.5" transform="rotate(-28 32 32)" />
+              <path d="M32 14c6 6 6 20 0 36-6-16-6-30 0-36Z" fill="#ff671f" />
+              <circle cx="32" cy="30" r="3.4" fill="#0b1e3b" stroke="#fff" stroke-width="1.4" />
+              <circle cx="49" cy="20" r="2" fill="#fff" />
+            </svg>
+          </span>
+          <div class="brand-txt">
+            <div class="org-hi" data-gv-sensitivity="allow">भारतीय अंतरिक्ष अनुसंधान संगठन</div>
+            <div class="org-en" data-gv-sensitivity="allow">Indian Space Research Organisation</div>
+            <div class="org-sub" data-gv-sensitivity="allow">MOSDAC · Mission Operations Console</div>
+          </div>
+        </div>
+
+        <div class="mh-right">
+          <div class="classif" data-gv-sensitivity="allow">
+            <span class="classif-dot"></span> CONFIDENTIAL // RESTRICTED
+          </div>
+          <div class="user">
+            <span class="uname" data-gv-sensitivity="never" data-gv-type="PERSON">Dr. Ananya Krishnan</span>
+            <span class="urole" data-gv-sensitivity="allow">Flight Director · Console A</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mh-nav" aria-label="Console sections">
+        <a class="nav-item" href="/index.html" data-gv-sensitivity="allow">Overview</a>
+        <a class="nav-item" href="/queue.html" data-gv-sensitivity="allow">Anomalies</a>
+        <a class="nav-item" href="/personnel.html" data-gv-sensitivity="allow">Personnel</a>
+        <a class="nav-item" href="/reports.html" data-gv-sensitivity="allow">Reports</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="card wide">
+        <div class="card-h">
+          <h2 data-gv-sensitivity="allow">Anomaly Queue</h2>
+          <span id="queue-count" class="pill warn" data-gv-sensitivity="allow">5 OPEN</span>
+        </div>
+        <table class="tbl" id="queue">
+          <thead>
+            <tr>
+              <th data-gv-sensitivity="allow">Ticket</th>
+              <th data-gv-sensitivity="allow">Subsystem</th>
+              <th data-gv-sensitivity="allow">Severity</th>
+              <th data-gv-sensitivity="allow">Status</th>
+              <th data-gv-sensitivity="allow">Owner</th>
+              <th data-gv-sensitivity="allow">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="r1">
+              <td class="mono" id="tk-r1" data-gv-sensitivity="conditional" data-gv-type="TICKET_ID">ANOM-4471</td>
+              <td id="sub-r1" data-gv-sensitivity="allow">Attitude Control</td>
+              <td data-gv-sensitivity="allow"><span id="sev-r1" class="sev medium">Medium</span></td>
+              <td id="st-r1" data-gv-sensitivity="allow">Open</td>
+              <td>
+                <select id="owner-r1" aria-label="Owner for ANOM-4471" data-gv-sensitivity="never" data-gv-type="PERSON">
+                  <option value="">Unassigned</option>
+                  <option>Rahul Menon</option>
+                  <option>Sneha Iyer</option>
+                  <option>Vikram Rao</option>
+                </select>
+              </td>
+              <td class="row-actions">
+                <button id="ack-r1" class="btn" data-gv-sensitivity="allow">Acknowledge</button>
+                <button id="esc-r1" class="btn danger" data-gv-sensitivity="allow">Escalate</button>
+              </td>
+            </tr>
+            <tr data-row="r2">
+              <td class="mono" id="tk-r2" data-gv-sensitivity="conditional" data-gv-type="TICKET_ID">ANOM-4472</td>
+              <td id="sub-r2" data-gv-sensitivity="allow">Propulsion</td>
+              <td data-gv-sensitivity="allow"><span id="sev-r2" class="sev high">High</span></td>
+              <td id="st-r2" data-gv-sensitivity="allow">Open</td>
+              <td>
+                <select id="owner-r2" aria-label="Owner for ANOM-4472" data-gv-sensitivity="never" data-gv-type="PERSON">
+                  <option value="">Unassigned</option>
+                  <option>Rahul Menon</option>
+                  <option>Sneha Iyer</option>
+                  <option>Vikram Rao</option>
+                </select>
+              </td>
+              <td class="row-actions">
+                <button id="ack-r2" class="btn" data-gv-sensitivity="allow">Acknowledge</button>
+                <button id="esc-r2" class="btn danger" data-gv-sensitivity="allow">Escalate</button>
+              </td>
+            </tr>
+            <tr data-row="r3">
+              <td class="mono" id="tk-r3" data-gv-sensitivity="conditional" data-gv-type="TICKET_ID">ANOM-4473</td>
+              <td id="sub-r3" data-gv-sensitivity="allow">Comms</td>
+              <td data-gv-sensitivity="allow"><span id="sev-r3" class="sev low">Low</span></td>
+              <td id="st-r3" data-gv-sensitivity="allow">Open</td>
+              <td>
+                <select id="owner-r3" aria-label="Owner for ANOM-4473" data-gv-sensitivity="never" data-gv-type="PERSON">
+                  <option value="">Unassigned</option>
+                  <option>Rahul Menon</option>
+                  <option>Sneha Iyer</option>
+                  <option>Vikram Rao</option>
+                </select>
+              </td>
+              <td class="row-actions">
+                <button id="ack-r3" class="btn" data-gv-sensitivity="allow">Acknowledge</button>
+                <button id="esc-r3" class="btn danger" data-gv-sensitivity="allow">Escalate</button>
+              </td>
+            </tr>
+            <tr data-row="r4">
+              <td class="mono" id="tk-r4" data-gv-sensitivity="conditional" data-gv-type="TICKET_ID">ANOM-4474</td>
+              <td id="sub-r4" data-gv-sensitivity="allow">Power</td>
+              <td data-gv-sensitivity="allow"><span id="sev-r4" class="sev critical">Critical</span></td>
+              <td id="st-r4" data-gv-sensitivity="allow">Open</td>
+              <td>
+                <select id="owner-r4" aria-label="Owner for ANOM-4474" data-gv-sensitivity="never" data-gv-type="PERSON">
+                  <option value="">Unassigned</option>
+                  <option>Rahul Menon</option>
+                  <option>Sneha Iyer</option>
+                  <option>Vikram Rao</option>
+                </select>
+              </td>
+              <td class="row-actions">
+                <button id="ack-r4" class="btn" data-gv-sensitivity="allow">Acknowledge</button>
+                <button id="esc-r4" class="btn danger" data-gv-sensitivity="allow">Escalate</button>
+              </td>
+            </tr>
+            <tr data-row="r5">
+              <td class="mono" id="tk-r5" data-gv-sensitivity="conditional" data-gv-type="TICKET_ID">ANOM-4475</td>
+              <td id="sub-r5" data-gv-sensitivity="allow">Attitude Control</td>
+              <td data-gv-sensitivity="allow"><span id="sev-r5" class="sev critical">Critical</span></td>
+              <td id="st-r5" data-gv-sensitivity="allow">Open</td>
+              <td>
+                <select id="owner-r5" aria-label="Owner for ANOM-4475" data-gv-sensitivity="never" data-gv-type="PERSON">
+                  <option value="">Unassigned</option>
+                  <option>Rahul Menon</option>
+                  <option>Sneha Iyer</option>
+                  <option>Vikram Rao</option>
+                </select>
+              </td>
+              <td class="row-actions">
+                <button id="ack-r5" class="btn" data-gv-sensitivity="allow">Acknowledge</button>
+                <button id="esc-r5" class="btn danger" data-gv-sensitivity="allow">Escalate</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card wide">
+        <div class="card-h">
+          <h2 data-gv-sensitivity="allow">Engineers on shift</h2>
+          <span class="pill" data-gv-sensitivity="allow">3 available</span>
+        </div>
+        <table class="tbl">
+          <tbody>
+            <tr><td id="eng-1-name" data-gv-sensitivity="never" data-gv-type="PERSON">Rahul Menon</td><td id="eng-1-role" data-gv-sensitivity="allow">GNC Engineer</td></tr>
+            <tr><td id="eng-2-name" data-gv-sensitivity="never" data-gv-type="PERSON">Sneha Iyer</td><td id="eng-2-role" data-gv-sensitivity="allow">Propulsion Engineer</td></tr>
+            <tr><td id="eng-3-name" data-gv-sensitivity="never" data-gv-type="PERSON">Vikram Rao</td><td id="eng-3-role" data-gv-sensitivity="allow">Comms Engineer</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="site-ft">
+      <div class="ft-inner" data-gv-sensitivity="allow">
+        <span>© Indian Space Research Organisation · Department of Space</span>
+        <span class="ft-note">Internal use only — not authorised for external AI tools</span>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

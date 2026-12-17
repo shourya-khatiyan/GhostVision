@@ -67,6 +67,7 @@ class ActResponse(BaseModel):
     reply: str = Field(default="", description="short user-facing chat reply")
     done: bool = Field(default=False, description="true when the task is complete")
     summary: str = Field(default="", description="one-line completion summary when done")
+    plan: list[str] = Field(default_factory=list, description="ordered sub-goals parsed from the task")
 
 
 class ReceivedEntry(BaseModel):

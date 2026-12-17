@@ -1,4 +1,4 @@
-"""GhostVision server. receives sanitized page context, returns one browser
+"""REDACT server. receives sanitized page context, returns one browser
 action. it never receives raw screenshots or real PII by design."""
 
 import os
@@ -14,10 +14,16 @@ from fastapi.middleware.cors import CORSMiddleware
 load_dotenv()
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", "..", ".env"), override=True)
 
-from .nim_client import plan_action  # noqa: E402
+from . import analytics  # noqa: E402
+from .chatbot import router as chatbot_router  # noqa: E402
+from . import nim_client
+from .nim_client import plan_action
+from .planner import describe  # noqa: E402
 from .schemas import ActResponse, ReceivedEntry, SanitizedContext  # noqa: E402
 
-app = FastAPI(title="GhostVision Server", version="0.1.0")
+app = FastAPI(title="REDACT Server", version="0.1.0")
+
+app.include_router(chatbot_router)
 
 _origins = os.getenv("CORS_ALLOW_ORIGINS", "*").split(",")
 app.add_middleware(
@@ -63,6 +69,7 @@ def health() -> dict:
         "status": "ok",
         "model": os.getenv("NIM_MODEL", "openai/gpt-oss-20b"),
         "nim_configured": bool(os.getenv("NIM_API_KEY")) and os.getenv("NIM_API_KEY") != "nvapi-REPLACE_ME",
+        "nim_last_error": nim_client.last_error,
     }
 
 
@@ -82,8 +89,19 @@ def act(ctx: SanitizedContext) -> ActResponse:
     _RECEIVED.append(entry)
     del _RECEIVED[:-_RECEIVED_MAX]
 
+    t0 = time.perf_counter()
     action, engine, reply, done, summary = plan_action(ctx)
-    return ActResponse(action=action, engine=engine, reply=reply, done=done, summary=summary)
+    analytics.record_call(
+        mode=ctx.mode,
+        step=ctx.step,
+        engine=engine,
+        latency_ms=(time.perf_counter() - t0) * 1000,
+        elements=len(ctx.elements),
+        leaked=len(entry.leaked),
+        placeholders=analytics.placeholder_counts(body["elements"]),
+        action=action.type,
+    )
+    return ActResponse(action=action, engine=engine, reply=reply, done=done, summary=summary, plan=describe(ctx.task))
 
 
 @app.get("/cloud/received")
@@ -97,6 +115,26 @@ def cloud_received() -> dict:
 def cloud_clear() -> dict:
     """reset the received log between demo runs."""
     _RECEIVED.clear()
+    return {"status": "cleared"}
+
+
+@app.post("/analytics/run")
+def analytics_run(run: dict) -> dict:
+    """the side panel reports one finished task run (counts and timings only)."""
+    analytics.record_run(run)
+    return {"status": "recorded"}
+
+
+@app.get("/analytics/summary")
+def analytics_summary() -> dict:
+    """aggregated numbers for the dashboard charts."""
+    return analytics.summary()
+
+
+@app.post("/analytics/clear")
+def analytics_clear() -> dict:
+    """wipe the analytics history."""
+    analytics.clear()
     return {"status": "cleared"}
 
 

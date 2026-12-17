@@ -1,67 +1,153 @@
-# 90-second demo script
+# REDACT demo guide
 
-Setup (once): `npm install`, `npm run build:extension`, start the server
-(`cd server && python -m app.main`), start the sandbox (`npm run dev:sandbox`),
-load `extension/dist` at `chrome://extensions`. Click the GhostVision toolbar
-icon to open the **side panel** beside the page.
+## What the project is, in plain words
 
-The demo is an A/B: the same **multi-step** task, first with the firewall **OFF**
-(data leaks), then **ON** (only placeholders leave the device). The task spans
-three real pages, so judges see the agent genuinely driving the browser.
+AI browser agents can click, type and file forms for you. To do that they **read the page**.
+If the page contains names, emails, passwords and one-time codes, the cloud AI reads those too,
+and the provider may log them.
 
-The sandbox is a 3-page console: **Overview** (`/index.html`, telemetry +
-anomaly actions), **Personnel** (`/personnel.html`, roster PII + scanned badge),
-and **Reports** (`/reports.html`, the anomaly report form with a password + OTP).
+**REDACT is a privacy firewall that sits between the page and the AI.** On your own
+computer it finds every sensitive value, swaps each one for a harmless placeholder such as
+`<EMAIL_1>`, and sends only that. The cloud AI still understands the page layout, so it can still
+decide "click Submit" or "type `<EMAIL_1>` in the email box". Your computer then looks the
+placeholder up in a private table and types the real value. The cloud never learns it.
 
-## Script
+## How information moves
 
-1. **Open the sandbox** at `http://localhost:5180`. Click through Overview →
-   Personnel → Reports to show the confidential content: personnel
-   names/emails/phones, mission IDs, coordinates, a password field, an OTP, and a
-   **scanned badge image** whose text the DOM cannot read.
-   Frame it: _"this is the Samsung-into-ChatGPT leak, but for an ISRO console."_
+```mermaid
+flowchart LR
+  subgraph Device["YOUR COMPUTER (nothing here is sent)"]
+    P[Web page: real values] --> E[Privacy engine<br/>finds + decides]
+    S[Screenshot] --> V[Vision model + OCR<br/>reads text in images]
+    V --> E
+    E --> M[(Mapping table<br/>EMAIL_1 = real email)]
+    X[Executor<br/>puts real values back]
+    M --> X
+  end
+  E -- "placeholders + page structure ONLY" --> C
+  subgraph Cloud["CLOUD AI SERVER"]
+    C[Reasoning model<br/>+ request log]
+  end
+  C -- "one action: type EMAIL_1 into #email" --> X
+  X --> P
+```
 
-2. **Round 1 - firewall OFF.** In the side panel header, click the **Firewall**
-   button to turn it off. Pick the **Escalate + file report** preset and send.
-   - A **red "Firewall is OFF - data exposure risk"** card appears first, warning
-     that real PII will be sent on every step. Click **Send anyway**.
-   - A **working** bubble shows the steps ticking off: Escalate → navigate to
-     Reports → fill the description → submit. The page actually **navigates** and
-     an on-page **"GhostVision is acting"** pill appears on each action.
-   - Sensitive values get an **amber "leaked"** outline. In **What the cloud
-     saw**, the payloads list real values (email, phone, OTP `482913`, key
-     `GS-9f3a...`, badge ID). The verdict shows **N transmitted** in red.
-   - The agent posts one **completion summary** at the end.
-   - Line: _"with no firewall, every real value is now in the provider's logs."_
+Read it left to right: the only arrow that crosses to the cloud carries placeholders and layout.
+The screenshot, the real values and the mapping table have no arrow to the cloud at all.
 
-3. **Round 2 - firewall ON.** Click the **Firewall** button back on. Send the
-   same task.
-   - The firewall redacts page 1 locally and shows a **"Redacted N values -
-     Proceed to send"** card. Click **Proceed**.
-   - The same multi-step loop runs, but every page is re-redacted before it is
-     sent. Elements flash a **red "redacted"** outline; the badge image is caught
-     too - that PII only exists in pixels.
-   - In **What the cloud saw**, every payload contains only `<PERSON_1>`,
-     `<SECRET_1>`, ... - **no real PII**. The summary reports **0 leaked**.
+| Item | Firewall OFF | Firewall ON |
+|---|---|---|
+| Real names, emails, phones | **sent** | replaced by `<PERSON_1>`, `<EMAIL_1>`, `<PHONE_1>` |
+| Passwords, access keys, one-time codes | **sent** | replaced by `<SECRET_1>`, `<OTP_1>` |
+| Text inside images (badge photo) | **sent** (if read) | the whole image text is replaced |
+| Sometimes-sensitive items (ticket, launch date, coordinates) | **sent** | sent **only if the task needs them** |
+| Buttons, labels, menus, layout | sent | sent (the agent needs these to work) |
+| The screenshot | never sent | never sent |
+| The placeholder-to-real-value table | n/a | never leaves the device |
 
-4. **In the metrics panel**, show PII found / redacted / allowed, vision backend
-   (`webgpu`/`wasm`) + OCR hits + vision boxes, end-to-end latency, and the
-   **sanitized payload** JSON updating per step.
+## Four ways to demo (pick by time)
 
-5. **Result**: same multi-page task completed both times; only the ON run kept
-   the data on device. The cloud reasoned and drove the browser without seeing a
-   single real value.
+### A. Guided web demo, 3 minutes, no extension needed
 
-6. **Optional**: run `npm run eval` to show PII precision/recall + redaction
-   precision numbers from the offline harness.
+Start everything with `npm start`, then open **http://localhost:5190/demo.html**.
+It runs the extension's **real** privacy engine on a sample report page, so the numbers are not mocked.
+
+| Section | What to point at | Say |
+|---|---|---|
+| 0 The big picture | three columns | "Raw data stays on the left. Only the middle column crosses the network." |
+| 1 The page | red and green underlines | "Red will be hidden for this task, green is allowed through." |
+| 2 Detect and decide | the table, last two columns | "Every row shows what is found, why, and what each mode would send." |
+| 3 What leaves | the two panes | "Same page. Left: the real values. Right: placeholders." |
+| 4 The cloud | press **Send both to the server** | "The server keeps a log, like any provider. Left log: real emails, phone, key, code. Right log: nothing real." |
+| 5 Back on device | click `<EMAIL_1>` | "The cloud only ever said `<EMAIL_1>`. Only the device knows who that is." |
+
+Now **switch the task** at the top to *Notify the GNC engineer*. The ticket number turns from green
+to red: it was released for the report task and is hidden here. That is **minimum necessary
+disclosure**: the policy depends on the task.
+
+Reference numbers for the default task (*File the anomaly report*): 20 items on the page, 10
+sensitive-looking, 10 real values exposed with the firewall off, 0 with it on, 12 items still visible
+so the agent keeps working. (The badge photo's OCR text is masked value by value, so its name,
+badge ID, phone and email each count.)
+
+### B. Live extension A/B, 5 minutes
+
+Setup once: `npm install`, `npm start`, load `extension/dist` at `chrome://extensions`
+(Developer mode, Load unpacked), open `http://localhost:5180`, click the REDACT toolbar icon.
+The side panel opens beside the page.
+
+The sandbox is a 4-page space-agency console: **Overview**, **Anomalies** (a queue of five
+tickets with owners), **Personnel** (names, emails, phones, a badge photo) and **Reports**
+(a form with an access key and one-time code).
+
+1. **Show what is at stake.** Click through the pages. Point out the personnel table, the
+   password and OTP fields, and the badge, which is an image whose text the page code cannot read.
+2. **Round 1, firewall OFF.** Toggle the firewall off, choose **Escalate + file report**, send.
+   A red warning card says real data will be sent. Click **Send anyway**. Watch the agent click
+   through to Reports and fill the form. Open **What the cloud saw**: real emails, the phone, the
+   key `GS-9f3a…`, OTP `482913`. The verdict reads **Data leaked to cloud**.
+3. **Round 2, firewall ON.** Toggle on, send the same task. The panel shows how many values it
+   redacted and waits for **Proceed**. After the run, **What the cloud saw** holds only
+   `<PERSON_1>`, `<SECRET_1>`, … and the verdict reads **No data leaked**.
+4. **A harder task.** Send *Acknowledge all low and medium anomalies, escalate every critical
+   one, then assign owners*. The panel lists a three-part plan. The agent opens the queue,
+   handles each row, then picks each owner from the roster using placeholders; the real names are
+   put back only on your computer.
+5. **Ask a question.** *How many critical anomalies are open?* is answered from the page.
+6. **Close with the numbers.** Open `http://localhost:5190/dashboard.html`: runs, values
+   redacted, leaks with the firewall on (0) and off, and time per run.
+
+### C. Chat Shield and files, 4 minutes
+
+1. Open `http://localhost:5190/playground.html` (sound on). **Chat**: send the "Bank complaint"
+   starter, watch values turn into tokens, flip the reply between "What the AI sees" and "What you
+   see". **Files**: click each sample, watch the scan beam, drag the before/after slider.
+   **Vault**: flip a card. **What the AI got**: the receipt is stamped 0 real values sent.
+2. With the extension loaded, open `http://localhost:5180/chat.html` (AskAI, a stand-in for
+   ChatGPT). Type your name, email and PAN, press Enter: the text is masked in place; Enter again
+   sends it. Attach `samples/employee-record.pdf`. The dark panel is the **provider's own log**:
+   only placeholders, and "open what was stored" shows the black-boxed PDF. The page keeps the
+   placeholders; click the Chat Shield pill to read the reply with your real name (shown only there).
+3. Switch the shield off in the bottom-right pill and send again: the log turns red with real values.
+4. Repeat on chatgpt.com to show it works on the real site.
+
+### D. Dashboard only, 60 seconds
+
+`http://localhost:5190/dashboard.html` shows live totals from every run. With no runs recorded it
+shows data clearly labelled **Sample data**.
+
+## Frequently asked questions
+
+**Does the cloud really never see the real value?** With the firewall on, the payload contains
+only placeholders. The demo proves it two ways: the extension counts any real value present in the
+payload it is about to send (the "leaked" number), and the server independently scans what it
+received for emails, phones, keys, codes and badge IDs.
+
+**How does the AI act on something it cannot see?** It does not need the value, only the position.
+"Type `<EMAIL_1>` into the field with selector `input[name=email]`" is enough. The real text is
+substituted on your computer at the last moment.
+
+**What if the engine is unsure?** It hides the value. Anything the detector is less than 50% sure
+about, and that could be sensitive, is replaced.
+
+**Why is a ticket number sometimes hidden and sometimes not?** It is only sometimes sensitive.
+The task-aware policy releases it when the task says escalate, anomaly, ticket or report, and
+hides it otherwise. Names, emails, phones, passwords and codes are always hidden.
+
+**What about information inside images?** The vision model finds the image region and OCR reads its
+text on your device. The whole region is then replaced. If vision is not available the image is
+still treated as sensitive (fail-safe).
+
+**Is the leak panel real?** It shows what *our own* reasoning server received, a stand-in for
+what a cloud provider would retain. It does not read any vendor's database.
+
+**What does the dashboard store?** Counts, timings and placeholder *types*. Never page text.
 
 ## Talking points
 
-- The leak panel is honest: it shows what **our reasoning server actually
-  received**, a stand-in for what a cloud provider would retain - not a claim to
-  read a vendor's database.
-- Largest scoring bucket (visual accuracy, 25%) is a real on-device model
-  (WebRedact/ONNX via WebGPU), not heuristics.
-- Task-aware disclosure = _minimum necessary_, not blunt redaction.
-- Swap cloud NIM for a local NIM container -> fully offline (see
+- The largest scoring bucket (visual accuracy, 25%) is a real on-device model (WebRedact via ONNX on
+  WebGPU), not heuristics.
+- Task-aware disclosure means minimum necessary, not blunt redaction, so the agent keeps working.
+- Swap the cloud NIM for a local NIM container for a fully offline setup (see
   [offline-nim.md](offline-nim.md)).
+- `npm run eval` prints PII precision/recall and redaction precision from the offline harness.

@@ -16,7 +16,7 @@ const SAFFRON = "#ff671f";
 // mark the current page's nav link active
 function highlightNav() {
   const path = location.pathname;
-  const page = path.includes("personnel") ? "Personnel" : path.includes("reports") ? "Reports" : "Overview";
+  const page = path.includes("personnel") ? "Personnel" : path.includes("reports") ? "Reports" : path.includes("queue") ? "Anomalies" : "Overview";
   for (const a of document.querySelectorAll(".nav-item")) {
     a.classList.toggle("active", a.textContent.trim() === page);
   }
@@ -108,7 +108,45 @@ function wireForm() {
   });
 }
 
+// anomaly queue page: per-row acknowledge / escalate / owner, kept in
+// localStorage so the state survives navigation between pages.
+function wireQueue() {
+  const table = document.getElementById("queue");
+  if (!table) return;
+  const KEY = "gv-queue";
+  const state = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const rows = Array.from(table.querySelectorAll("tbody tr"));
+  const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+  const paint = () => {
+    for (const tr of rows) {
+      const id = tr.dataset.row;
+      const s = state[id] || {};
+      document.getElementById(`st-${id}`).textContent = s.status || "Open";
+      document.getElementById(`owner-${id}`).value = s.owner || "";
+    }
+    const open = rows.filter((tr) => (state[tr.dataset.row]?.status || "Open") !== "Escalated").length;
+    document.getElementById("queue-count").textContent = `${open} OPEN`;
+  };
+  for (const tr of rows) {
+    const id = tr.dataset.row;
+    document.getElementById(`ack-${id}`).addEventListener("click", () => {
+      state[id] = { ...state[id], status: "Acknowledged" };
+      save(); paint(); toast("Anomaly acknowledged.");
+    });
+    document.getElementById(`esc-${id}`).addEventListener("click", () => {
+      state[id] = { ...state[id], status: "Escalated" };
+      save(); paint(); toast("Anomaly escalated to L1 review.");
+    });
+    document.getElementById(`owner-${id}`).addEventListener("change", (e) => {
+      state[id] = { ...state[id], owner: e.target.value };
+      save(); paint(); toast("Owner updated.");
+    });
+  }
+  paint();
+}
+
 function init() {
+  wireQueue();
   highlightNav();
   wireAnomaly();
   wireForm();

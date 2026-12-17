@@ -7,6 +7,7 @@ import { extractDom } from "./perception/dom";
 import { detectPII } from "./privacy/patterns";
 import { decide } from "./privacy/policy";
 import { runPrivacyEngine } from "./privacy/engine";
+import { isAllowedDestination, originOf } from "./privacy/shield";
 
 // id -> element, rebuilt on every extraction so highlight/execute can resolve ids
 let refs = new Map<string, Element>();
@@ -76,6 +77,7 @@ function isSandbox(): boolean {
 function pageKey(url: string): string {
   if (/personnel/.test(url)) return "personnel";
   if (/reports/.test(url)) return "reports";
+  if (/queue/.test(url)) return "queue";
   return "overview";
 }
 
@@ -119,7 +121,7 @@ function showActingPill(label: string) {
     actingPill.className = "gv-acting";
     document.body.appendChild(actingPill);
   }
-  actingPill.innerHTML = `<span class="gv-acting-dot"></span>GhostVision · ${label}`;
+  actingPill.innerHTML = `<span class="gv-acting-dot"></span>REDACT · ${label}`;
   actingPill.classList.add("show");
   clearTimeout(actingTimer);
   actingTimer = window.setTimeout(() => actingPill?.classList.remove("show"), 1800);
@@ -130,8 +132,19 @@ function resolvePlaceholders(value: string, mapping: Record<string, string>): st
   return value.replace(/<[A-Z_]+_\d+>/g, (tok) => mapping[tok] ?? tok);
 }
 
+/** where a click on this element would send the browser: a link's href or the form
+ * a submit control posts to. null when the click stays on the page. */
+function clickDestination(el: HTMLElement): string | null {
+  const a = el.closest("a[href]") as HTMLAnchorElement | null;
+  if (a) return a.href;
+  const btn = el as HTMLButtonElement;
+  const submits = (el.tagName === "BUTTON" && btn.type !== "button" && btn.type !== "reset") || (el.tagName === "INPUT" && /^(submit|image)$/.test(btn.type));
+  if (submits && btn.form) return btn.hasAttribute("formaction") ? btn.formAction : btn.form.action;
+  return null;
+}
+
 /** run a single agent action locally */
-function execute(action: AgentAction, mapping: Record<string, string>): { ok: boolean; detail?: string } {
+function execute(action: AgentAction, mapping: Record<string, string>, allowed: string[]): { ok: boolean; detail?: string } {
   if (action.type === "done") return { ok: true, detail: action.reason };
   if (action.type === "scroll") {
     if (action.selector) document.querySelector(action.selector)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -144,6 +157,11 @@ function execute(action: AgentAction, mapping: Record<string, string>): { ok: bo
   el.scrollIntoView({ block: "center" });
 
   if (action.type === "click") {
+    // outbound allowlist: a page cannot talk the agent into sending data to another site
+    const dest = clickDestination(el);
+    if (dest !== null && !isAllowedDestination(originOf(dest, location.href), allowed)) {
+      return { ok: false, detail: `blocked: ${originOf(dest, location.href) ?? dest.slice(0, 40)} is not an allowed destination` };
+    }
     el.click();
     return { ok: true };
   }
@@ -157,7 +175,10 @@ function execute(action: AgentAction, mapping: Record<string, string>): { ok: bo
   }
   if (action.type === "select") {
     const sel = el as HTMLSelectElement;
-    sel.value = action.value || sel.value;
+    const want = resolvePlaceholders(action.value || "", mapping).trim();
+    const opt = Array.from(sel.options).find((o) => o.value === want || o.text.trim() === want);
+    if (want && !opt) return { ok: false, detail: `option not found: ${want}` };
+    if (opt) sel.value = opt.value;
     sel.dispatchEvent(new Event("change", { bubbles: true }));
     return { ok: true };
   }
@@ -212,7 +233,7 @@ chrome.runtime.onMessage.addListener((msg: ExtMessage, _sender, sendResponse) =>
       const a = msg.action;
       const label = a.type === "done" ? "task complete" : a.reason || `${a.type} action`;
       showActingPill(label);
-      const res = execute(a, msg.mapping);
+      const res = execute(a, msg.mapping, msg.allowedOrigins ?? [location.origin]);
       sendResponse({ type: "EXECUTE_RESULT", ...res });
       return true;
     }

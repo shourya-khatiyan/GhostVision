@@ -1,35 +1,79 @@
 {
   "manifest_version": 3,
-  "name": "GhostVision - Privacy Firewall for AI Browser Agents",
-  "version": "0.1.0",
-  "description": "On-device visual perception + privacy firewall. Sanitizes PII locally before any cloud AI call (SIH26171).",
-  "permissions": ["activeTab", "tabs", "scripting", "offscreen", "storage", "sidePanel"],
-  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*", "<all_urls>"],
+  "name": "REDACT - Privacy Firewall for AI Agents and Chatbots",
+  "version": "0.2.0",
+  "description": "Masks personal and secret data on your device before any AI sees it: browser agents, ChatGPT-style chatbots, documents and images.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "offscreen",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "<all_urls>"
+  ],
   "background": {
     "service_worker": "background.js",
     "type": "module"
   },
   "action": {
-    "default_title": "GhostVision"
+    "default_title": "REDACT"
   },
   "side_panel": {
     "default_path": "sidepanel.html"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "css": ["panel.css"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://www.perplexity.ai/*",
+        "https://chat.deepseek.com/*",
+        "https://chat.mistral.ai/*",
+        "http://localhost:5180/chat.html*"
+      ],
+      "js": [
+        "chatshield.js"
+      ],
+      "run_at": "document_end"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["ort/*", "tesseract/*", "models/*"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "ort/*",
+        "tesseract/*",
+        "models/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   }
 }

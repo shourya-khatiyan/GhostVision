@@ -1,0 +1,9 @@
+{
+  "name": "@redact/core",
+  "private": true,
+  "version": "0.2.0",
+  "description": "REDACT masking engine: detection, policy, tokenization and rehydration. Pure TypeScript, runs in browsers and Node.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "test": "tsx --test test/*.test.ts" }
+}

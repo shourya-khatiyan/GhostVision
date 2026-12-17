@@ -1,4 +1,4 @@
-/* ISRO / Department of Space portal skin for the GhostVision demo sandbox.
+/* ISRO / Department of Space portal skin for the REDACT demo sandbox.
    deliberately different from the extension: light institutional government
    look, deep navy masthead, saffron accent, IBM Plex typography. */
 
@@ -235,3 +235,14 @@ body {
    tuned for a light background so they read clearly on the portal. */
 .gv-redacted { outline: 2px solid var(--red) !important; outline-offset: 2px; border-radius: 4px; background: rgba(192, 57, 43, 0.06) !important; }
 .gv-allowed { outline: 2px dashed rgba(10, 125, 60, 0.7) !important; outline-offset: 2px; border-radius: 4px; }
+
+/* anomaly queue */
+.sev { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--line, #d7dce6); }
+.sev.low { color: var(--green); }
+.sev.medium { color: var(--amber); }
+.sev.high { color: #b4541a; }
+.sev.critical { color: var(--red); background: rgba(192, 57, 43, 0.08); border-color: rgba(192, 57, 43, 0.4); }
+.row-actions { white-space: nowrap; }
+.row-actions .btn + .btn { margin-left: 6px; }
+.row-actions .btn { padding: 4px 10px; font-size: 12px; }
+.tbl select { font: inherit; padding: 4px 6px; border: 1px solid var(--line, #d7dce6); border-radius: 3px; background: #fff; }
